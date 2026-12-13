@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyQuest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="brand-title">PyQuest</h1>
+      <div class="seg-group" role="group" aria-label="Level">
+        <button id="btn-level-1" type="button" class="seg-btn is-active" aria-pressed="true">Lv 1</button>
+        <button id="btn-level-2" type="button" class="seg-btn" aria-pressed="false">Lv 2</button>
+        <button id="btn-level-3" type="button" class="seg-btn" aria-pressed="false">Lv 3</button>
+      </div>
+      <span id="brand-sub" class="mode-note">Normal</span>
+    </div>
+
+    <nav class="topbar-right" aria-label="Controls">
+      <div id="time-controls" class="seg-group" role="group" aria-label="Time of Day">
+        <button type="button" class="seg-btn time-btn is-active" data-time="pagi" aria-pressed="true">Morning</button>
+        <button type="button" class="seg-btn time-btn" data-time="senja" aria-pressed="false">Dusk</button>
+        <button type="button" class="seg-btn time-btn" data-time="malam" aria-pressed="false">Night</button>
+      </div>
+      <button id="btn-quest-map" type="button" class="top-btn">Quests</button>
+      <button id="btn-settings" type="button" class="top-btn">Settings</button>
+    </nav>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="stage-frame">
+      <canvas id="game-canvas" width="480" height="270"></canvas>
+
+      <!-- Crisp High-DPI HUD Overlays -->
+      <div class="hud-top-left">
+        <div id="hud-zone-pill" class="hud-pill">Zone 1: School Courtyard</div>
+        <div id="hud-coins-pill" class="hud-pill hud-sub hidden">Coins: <strong id="hud-coins-val">0</strong></div>
+        <div id="hud-carrying-pill" class="hud-pill hud-sub hidden">Holding: <strong id="hud-carrying-val">Bread</strong></div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="hud-pill">
+          <span id="hud-battery-val">50%</span>
+          <span class="hud-sep">|</span>
+          <strong id="hud-xp-val" class="hud-xp">0 XP</strong>
+        </div>
+      </div>
+
+      <div id="portal-layer" class="portal-layer" aria-label="Zone Exits"></div>
+
+      <div id="stage-speech" class="stage-speech hidden" aria-live="polite">
+        <div id="stage-speech-lines" class="stage-speech-lines"></div>
+      </div>
+
+      <button id="npc-prompt" type="button" class="npc-prompt hidden">[E] Talk to Calico Cat</button>
+
+      <!-- 2-Column RPG Coding + Dedicated Task Visualization Popup -->
+      <div id="quest-modal" class="quest-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="npc-speaker-label">
+        <div class="quest-popup">
+          <!-- Left Column: Instructions + Python Editor + Output Console -->
+          <div class="popup-left">
+            <div class="popup-head">
+              <div class="speaker-line">
+                <canvas id="npc-portrait" class="npc-portrait" width="24" height="24" aria-hidden="true"></canvas>
+                <span id="npc-badge-icon" class="npc-tag">CAT</span>
+                <strong id="npc-speaker-label" class="speaker-name">Calico Cat</strong>
+                <span class="speaker-sep">&middot;</span>
+                <span id="quest-title" class="quest-name">Quest Title</span>
+              </div>
+              <div class="popup-subrow">
+                <div id="npc-quest-tabs" class="npc-quest-tabs" role="tablist" aria-label="NPC Tasks"></div>
+                <div class="popup-meta-tags">
+                  <span id="quest-xp-badge" class="xp-tag">+20 XP</span>
+                  <span id="quest-status-badge" class="status-tag">Open</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="quest-instruction" class="instruction-text"></p>
+            <div id="expected-box" class="expected-box hidden">
+              <span class="expected-label">Expected:</span>
+              <code id="quest-expected-output" class="expected-output"></code>
+            </div>
+
+            <div id="hint-box" class="hint-box hidden" aria-live="polite">
+              <div class="hint-head">
+                <span>Hint (<span id="hint-timer">5s</span>)</span>
+              </div>
+              <pre id="hint-text" class="hint-text"></pre>
+            </div>
+
+            <div class="editor-surface">
+              <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+              <div class="editor-body">
+                <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
+                <textarea
+                  id="code-editor"
+                  class="code-editor"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  wrap="off"
+                  data-gramm="false"
+                  data-gramm_editor="false"
+                  data-enable-grammarly="false"
+                  aria-label="Python Code Editor"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="popup-actions">
+              <button id="btn-run" type="button" class="btn-run" disabled>Run (Ctrl+Enter)</button>
+              <button id="btn-hint" type="button" class="btn-tool">Hint</button>
+              <button id="btn-reset-code" type="button" class="btn-tool">Reset</button>
+              <button id="btn-close-drawer" type="button" class="btn-tool">Close [Esc]</button>
+            </div>
+
+            <pre id="console-output" class="console-output" aria-live="polite">Python output will appear here.</pre>
+          </div>
+
+          <!-- Right Column: Live Task-Specific Animation Stage -->
+          <div class="popup-right">
+            <div id="task-status-bar" class="task-status-bar info">Write Python on the left, then click Run.</div>
+            <div class="task-stage-wrap">
+              <canvas id="task-canvas" width="280" height="168"></canvas>
+              <div id="task-stage-labels" class="task-stage-labels" aria-hidden="true"></div>
+            </div>
+            <div id="task-clear-bar" class="task-clear-bar hidden">
+              <button id="btn-explore-world" type="button" class="btn-tool">Explore Village</button>
+              <button id="btn-next-quest" type="button" class="btn-run">Next Quest</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="boot-overlay" class="boot-overlay">
+        <div class="boot-card">
+          <p id="boot-status">Starting Python runtime...</p>
+          <progress aria-label="Loading Python"></progress>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls (shown only on touch/narrow viewports) -->
+    <div class="mobile-controls" aria-label="Mobile Controls">
+      <div id="touch-dpad" class="touch-dpad">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Up">▲</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Left">◀</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Down">▼</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
+      </div>
+      <div class="mobile-actions">
+        <button id="btn-mobile-talk" type="button" class="btn-run">Talk / Code</button>
+        <button id="btn-mobile-expr" type="button" class="btn-tool">VR Visor</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="quest-map-dialog" class="modal-dialog" aria-labelledby="quest-map-title" closedby="any">
+    <div class="dialog-head">
+      <div>
+        <h1 id="quest-map-title">Quest Map</h1>
+        <small id="map-xp-summary" class="map-xp-summary">0 XP</small>
+      </div>
+      <button id="btn-close-map" type="button" class="btn-tool" autofocus>Close</button>
+    </div>
+
+    <div class="zone-teleport-row" role="group" aria-label="Zone Teleport">
+      <button type="button" class="btn-tool zone-tp-btn" data-zone="1">Zone 1: Courtyard</button>
+      <button type="button" class="btn-tool zone-tp-btn" data-zone="2">Zone 2: Bakery &amp; Farm</button>
+      <button type="button" class="btn-tool zone-tp-btn" data-zone="3">Zone 3: Robotics</button>
+      <button type="button" class="btn-tool zone-tp-btn" data-zone="4">Zone 4: Park &amp; Finish</button>
+    </div>
+
+    <div id="quest-map-grid" class="quest-map-grid"></div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal-dialog modal-small" aria-labelledby="settings-title" closedby="any">
+    <div class="dialog-head">
+      <h1 id="settings-title">Settings</h1>
+      <button id="btn-close-settings" type="button" class="btn-tool" autofocus>Done</button>
+    </div>
+    <div class="settings-list">
+      <div class="setting-row">
+        <span class="setting-copy">
+          <strong>Quest Mode</strong>
+          <small>Normal or Hard</small>
+        </span>
+        <div class="seg-group" role="group" aria-label="Quest Mode">
+          <button id="btn-mode-normal" type="button" class="seg-btn" aria-pressed="true">Normal</button>
+          <button id="btn-mode-hard" type="button" class="seg-btn" aria-pressed="false">Hard</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-copy">
+          <strong>Character Style</strong>
+          <small>Pure Code or PNG Sprites</small>
+        </span>
+        <div id="char-style-controls" class="seg-group" role="group" aria-label="Character Style">
+          <button type="button" class="seg-btn char-btn is-active" data-char-style="code" aria-pressed="true">Pixel</button>
+          <button type="button" class="seg-btn char-btn" data-char-style="cobe_asset" aria-pressed="false">Cobe PNG</button>
+          <button type="button" class="seg-btn char-btn" data-char-style="all_assets" aria-pressed="false">All PNG</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-copy">
+          <strong>Upload PNG Sprites</strong>
+          <small>Optional: cobe_sheet, cat, bunny, panda, raccoon, fox</small>
+        </span>
+        <label class="btn-run upload-label">
+          + Load PNG
+          <input id="sprite-upload-input" type="file" accept="image/png" multiple class="hidden" />
+        </label>
+      </div>
+
+      <label class="setting-row" for="toggle-sfx">
+        <span class="setting-copy">
+          <strong>8-bit Audio</strong>
+          <small>Retro sounds on steps &amp; quest clear</small>
+        </span>
+        <input id="toggle-sfx" type="checkbox" class="setting-check" checked />
+      </label>
+
+      <label class="setting-row" for="toggle-auto-next">
+        <span class="setting-copy">
+          <strong>Auto-Advance Quest</strong>
+          <small>Continue 2s after solving a quest</small>
+        </span>
+        <input id="toggle-auto-next" type="checkbox" class="setting-check" />
+      </label>
+
+      <div class="setting-row">
+        <span class="setting-copy">
+          <strong>Theme</strong>
+          <small>Cozy Forest or Light</small>
+        </span>
+        <button id="btn-theme" type="button" class="btn-tool" aria-pressed="false">Light Mode</button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-copy">
+          <strong>Reset Progress</strong>
+          <small>Clear active level progress to 0 XP</small>
+        </span>
+        <button id="btn-reset-progress" type="button" class="btn-danger">Reset</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="modal-dialog modal-small" aria-labelledby="reset-title" closedby="closerequest">
+    <h1 id="reset-title">Reset Progress?</h1>
+    <p class="dialog-body">All completed quests on this level will reset from the start with 0 XP.</p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn-tool" autofocus>Cancel</button>
+      <button value="confirm" class="btn-danger">Reset</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js?v=11"></script>
+</body>
+</html>

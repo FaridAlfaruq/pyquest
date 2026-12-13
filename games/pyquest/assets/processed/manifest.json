@@ -1,0 +1,3847 @@
+{
+  "schema_version": "1.0.0",
+  "game_id": "pyquest",
+  "assets": [
+    {
+      "id": "cobe_sheet",
+      "category": "character_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yydu07yydu07yydu.png",
+      "processed_path": "games/pyquest/assets/processed/characters/cobe_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 256
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 4
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Rows: 0=idle/wave, 1=walk, 2=collect, 3=celebrate."
+    },
+    {
+      "id": "prop_crystal_pedestal",
+      "category": "prop",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yydu07yydu07yydu.png",
+      "processed_path": "games/pyquest/assets/processed/props/crystal_pedestal.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Extracted from Cobe row 3 frame 0 standalone pedestal component."
+    },
+    {
+      "id": "cobe_expressions_sheet",
+      "category": "character_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_wxcy5zwxcy5zwxcy.png",
+      "processed_path": "games/pyquest/assets/processed/characters/cobe_expressions_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 128
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 2
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Rows: 0=confused, 1=thinking."
+    },
+    {
+      "id": "npc_cat_scarf",
+      "category": "npc_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yxbxojyxbxojyxbx.png",
+      "processed_path": "games/pyquest/assets/processed/npcs/cat_scarf_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Poses: 0=wave, 1=walk/carry, 2=action, 3=celebrate."
+    },
+    {
+      "id": "npc_fox_cap",
+      "category": "npc_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yxbxojyxbxojyxbx.png",
+      "processed_path": "games/pyquest/assets/processed/npcs/fox_cap_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Poses: 0=wave, 1=walk/carry, 2=action, 3=celebrate."
+    },
+    {
+      "id": "npc_bunny_ribbon",
+      "category": "npc_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yxbxojyxbxojyxbx.png",
+      "processed_path": "games/pyquest/assets/processed/npcs/bunny_ribbon_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Poses: 0=wave, 1=walk/carry, 2=action, 3=celebrate."
+    },
+    {
+      "id": "npc_panda_chef",
+      "category": "npc_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yxbxojyxbxojyxbx.png",
+      "processed_path": "games/pyquest/assets/processed/npcs/panda_chef_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Poses: 0=wave, 1=walk/carry, 2=action, 3=celebrate."
+    },
+    {
+      "id": "npc_raccoon_clerk",
+      "category": "npc_sheet",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_yxbxojyxbxojyxbx.png",
+      "processed_path": "games/pyquest/assets/processed/npcs/raccoon_clerk_sheet.png",
+      "dimensions": {
+        "width_px": 256,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 64,
+        "tile_height_px": 64,
+        "columns": 4,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Poses: 0=wave, 1=walk/carry, 2=action, 3=celebrate."
+    },
+    {
+      "id": "icon_coin",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/coin.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_coin_stack",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/coin_stack.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_cash_bill",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/cash_bill.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_wallet",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/wallet.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_battery_full",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/battery_full.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_battery_mid",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/battery_mid.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_battery_low",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/battery_low.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_bolt_yellow",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/bolt_yellow.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_bolt_ar",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/bolt_ar.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_battery_bolt",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/battery_bolt.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_ar_glasses",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/ar_glasses.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_energy_shield",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/energy_shield.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_sandwich",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/sandwich.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_melon_bread",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/melon_bread.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_milk_strawberry",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/milk_strawberry.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_milk_chocolate",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/milk_chocolate.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_apple_red",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/apple_red.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_apple_green",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/apple_green.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_iced_tea",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/iced_tea.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_juice_box",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/juice_box.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_onigiri",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/onigiri.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_snack_chips",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/snack_chips.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_ramen_bowl",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/ramen_bowl.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_water_bottle",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/water_bottle.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_backpack_blue",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/backpack_blue.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_backpack_red",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/backpack_red.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_notebook_closed",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/notebook_closed.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_notebook_open",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/notebook_open.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_pencil",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/pencil.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_pen",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/pen.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_pencil_case",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/pencil_case.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_eraser",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/eraser.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_ruler",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/ruler.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_student_id",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/student_id.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_calculator",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/calculator.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_water_tumbler",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/water_tumbler.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_locker_closed",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/locker_closed.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_locker_open",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/locker_open.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_lockbox_closed",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/lockbox_closed.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_lockbox_open",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/lockbox_open.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_sticker_star",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/sticker_star.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_sticker_bolt",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/sticker_bolt.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_sticker_robot",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/sticker_robot.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_sticker_paw",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/sticker_paw.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_card_profile",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/card_profile.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_card_badge",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/card_badge.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_locker_key",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/locker_key.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "icon_medal_set",
+      "category": "icon",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_u074mhu074mhu074.png",
+      "processed_path": "games/pyquest/assets/processed/icons/medal_set.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Label text stripped; centered nearest-neighbor 32x32 icon."
+    },
+    {
+      "id": "tile_z1_paving_grid",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/paving_grid.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_paving_moss",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/paving_moss.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_dirt_path_top",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/dirt_path_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_soil_speckled",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/soil_speckled.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_stairs_top",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/stairs_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_brick_wall_top",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/brick_wall_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_paving_plain",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/paving_plain.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_grass_tuft",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/grass_tuft.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_dirt_path_mid",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/dirt_path_mid.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_mud_edge",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/mud_edge.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_stairs_bottom",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/stairs_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "tile_z1_brick_wall_mid",
+      "category": "tile_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone1/brick_wall_mid.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 base 32x32 tile."
+    },
+    {
+      "id": "prop_z1_school_gate_closed",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/school_gate_closed.png",
+      "dimensions": {
+        "width_px": 70,
+        "height_px": 33
+      },
+      "grid": {
+        "tile_width_px": 70,
+        "tile_height_px": 33,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_school_gate_open",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/school_gate_open.png",
+      "dimensions": {
+        "width_px": 70,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 70,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_chain_fence_closed",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/chain_fence_closed.png",
+      "dimensions": {
+        "width_px": 45,
+        "height_px": 28
+      },
+      "grid": {
+        "tile_width_px": 45,
+        "tile_height_px": 28,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_chain_fence_open",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/chain_fence_open.png",
+      "dimensions": {
+        "width_px": 63,
+        "height_px": 27
+      },
+      "grid": {
+        "tile_width_px": 63,
+        "tile_height_px": 27,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_notice_board",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/notice_board.png",
+      "dimensions": {
+        "width_px": 38,
+        "height_px": 30
+      },
+      "grid": {
+        "tile_width_px": 38,
+        "tile_height_px": 30,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_park_sign",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/park_sign.png",
+      "dimensions": {
+        "width_px": 25,
+        "height_px": 29
+      },
+      "grid": {
+        "tile_width_px": 25,
+        "tile_height_px": 29,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_trees_pair",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/trees_pair.png",
+      "dimensions": {
+        "width_px": 77,
+        "height_px": 67
+      },
+      "grid": {
+        "tile_width_px": 77,
+        "tile_height_px": 67,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_bush_small",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/bush_small.png",
+      "dimensions": {
+        "width_px": 19,
+        "height_px": 15
+      },
+      "grid": {
+        "tile_width_px": 19,
+        "tile_height_px": 15,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_planter_box",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/planter_box.png",
+      "dimensions": {
+        "width_px": 28,
+        "height_px": 19
+      },
+      "grid": {
+        "tile_width_px": 28,
+        "tile_height_px": 19,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_flower_planter",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/flower_planter.png",
+      "dimensions": {
+        "width_px": 30,
+        "height_px": 18
+      },
+      "grid": {
+        "tile_width_px": 30,
+        "tile_height_px": 18,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_stone_wall_top_corner",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/stone_wall_top_corner.png",
+      "dimensions": {
+        "width_px": 43,
+        "height_px": 30
+      },
+      "grid": {
+        "tile_width_px": 43,
+        "tile_height_px": 30,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_flower_bush",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/flower_bush.png",
+      "dimensions": {
+        "width_px": 21,
+        "height_px": 18
+      },
+      "grid": {
+        "tile_width_px": 21,
+        "tile_height_px": 18,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z1_stone_wall_bottom_corner",
+      "category": "prop_zone1",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone1/stone_wall_bottom_corner.png",
+      "dimensions": {
+        "width_px": 42,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 42,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 1 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "tile_z2_tile_blue_top",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/tile_blue_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_tile_cream_top",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/tile_cream_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_checker_top",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/checker_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_blue",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_blue.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_mosaic_a",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_mosaic_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_mosaic_b",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_mosaic_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_tile_blue_bottom",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/tile_blue_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_tile_cream_bottom",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/tile_cream_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_checker_bottom",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/checker_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_cream_a",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_cream_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_cream_b",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_cream_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "tile_z2_wall_cream_c",
+      "category": "tile_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone2/wall_cream_c.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 base 32x32 tile."
+    },
+    {
+      "id": "prop_z2_canteen_table_chairs",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/canteen_table_chairs.png",
+      "dimensions": {
+        "width_px": 48,
+        "height_px": 25
+      },
+      "grid": {
+        "tile_width_px": 48,
+        "tile_height_px": 25,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_canteen_table_stools",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/canteen_table_stools.png",
+      "dimensions": {
+        "width_px": 45,
+        "height_px": 26
+      },
+      "grid": {
+        "tile_width_px": 45,
+        "tile_height_px": 26,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_round_table_stools",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/round_table_stools.png",
+      "dimensions": {
+        "width_px": 36,
+        "height_px": 25
+      },
+      "grid": {
+        "tile_width_px": 36,
+        "tile_height_px": 25,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_counter_register",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/counter_register.png",
+      "dimensions": {
+        "width_px": 46,
+        "height_px": 24
+      },
+      "grid": {
+        "tile_width_px": 46,
+        "tile_height_px": 24,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_canteen_serving_bar",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/canteen_serving_bar.png",
+      "dimensions": {
+        "width_px": 89,
+        "height_px": 28
+      },
+      "grid": {
+        "tile_width_px": 89,
+        "tile_height_px": 28,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_snack_shelf_tall",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/snack_shelf_tall.png",
+      "dimensions": {
+        "width_px": 36,
+        "height_px": 29
+      },
+      "grid": {
+        "tile_width_px": 36,
+        "tile_height_px": 29,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_food_display_case",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/food_display_case.png",
+      "dimensions": {
+        "width_px": 37,
+        "height_px": 28
+      },
+      "grid": {
+        "tile_width_px": 37,
+        "tile_height_px": 28,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_snack_rack_a",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/snack_rack_a.png",
+      "dimensions": {
+        "width_px": 19,
+        "height_px": 22
+      },
+      "grid": {
+        "tile_width_px": 19,
+        "tile_height_px": 22,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_snack_rack_b",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/snack_rack_b.png",
+      "dimensions": {
+        "width_px": 18,
+        "height_px": 22
+      },
+      "grid": {
+        "tile_width_px": 18,
+        "tile_height_px": 22,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_vending_red",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/vending_red.png",
+      "dimensions": {
+        "width_px": 19,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 19,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_vending_blue",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/vending_blue.png",
+      "dimensions": {
+        "width_px": 19,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 19,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_menu_board_a",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/menu_board_a.png",
+      "dimensions": {
+        "width_px": 31,
+        "height_px": 22
+      },
+      "grid": {
+        "tile_width_px": 31,
+        "tile_height_px": 22,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_menu_board_b",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/menu_board_b.png",
+      "dimensions": {
+        "width_px": 36,
+        "height_px": 22
+      },
+      "grid": {
+        "tile_width_px": 36,
+        "tile_height_px": 22,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_cashier_desk",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/cashier_desk.png",
+      "dimensions": {
+        "width_px": 33,
+        "height_px": 25
+      },
+      "grid": {
+        "tile_width_px": 33,
+        "tile_height_px": 25,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_fridge_narrow",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/fridge_narrow.png",
+      "dimensions": {
+        "width_px": 19,
+        "height_px": 35
+      },
+      "grid": {
+        "tile_width_px": 19,
+        "tile_height_px": 35,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z2_fridge_wide",
+      "category": "prop_zone2",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone2/fridge_wide.png",
+      "dimensions": {
+        "width_px": 20,
+        "height_px": 37
+      },
+      "grid": {
+        "tile_width_px": 20,
+        "tile_height_px": 37,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 2 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "tile_z3_floor_beige_top",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/floor_beige_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_floor_gray_top",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/floor_gray_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_tech_floor_top",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/tech_floor_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_gray_plain",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_gray_plain.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_grid_top",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_grid_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_outlet",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_outlet.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_floor_beige_bottom",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/floor_beige_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_floor_gray_bottom",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/floor_gray_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_tech_floor_bottom",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/tech_floor_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_window_a",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_window_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_cream_plain",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_cream_plain.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "tile_z3_wall_window_b",
+      "category": "tile_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone3/wall_window_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 base 32x32 tile."
+    },
+    {
+      "id": "prop_z3_lockers_4_closed",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/lockers_4_closed.png",
+      "dimensions": {
+        "width_px": 39,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 39,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_lockers_4_one_open",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/lockers_4_one_open.png",
+      "dimensions": {
+        "width_px": 39,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 39,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_lockers_3_one_open",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/lockers_3_one_open.png",
+      "dimensions": {
+        "width_px": 30,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 30,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_lockers_2_open_bag",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/lockers_2_open_bag.png",
+      "dimensions": {
+        "width_px": 35,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 35,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_locker_2_open_gear",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/locker_2_open_gear.png",
+      "dimensions": {
+        "width_px": 30,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 30,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_lockers_3_open_full",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/lockers_3_open_full.png",
+      "dimensions": {
+        "width_px": 39,
+        "height_px": 31
+      },
+      "grid": {
+        "tile_width_px": 39,
+        "tile_height_px": 31,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_desk_pc",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/desk_pc.png",
+      "dimensions": {
+        "width_px": 46,
+        "height_px": 29
+      },
+      "grid": {
+        "tile_width_px": 46,
+        "tile_height_px": 29,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_desk_robotics_a",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/desk_robotics_a.png",
+      "dimensions": {
+        "width_px": 46,
+        "height_px": 33
+      },
+      "grid": {
+        "tile_width_px": 46,
+        "tile_height_px": 33,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_desk_electronics",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/desk_electronics.png",
+      "dimensions": {
+        "width_px": 46,
+        "height_px": 27
+      },
+      "grid": {
+        "tile_width_px": 46,
+        "tile_height_px": 27,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_desk_robotics_b",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/desk_robotics_b.png",
+      "dimensions": {
+        "width_px": 46,
+        "height_px": 34
+      },
+      "grid": {
+        "tile_width_px": 46,
+        "tile_height_px": 34,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_whiteboard",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/whiteboard.png",
+      "dimensions": {
+        "width_px": 39,
+        "height_px": 27
+      },
+      "grid": {
+        "tile_width_px": 39,
+        "tile_height_px": 27,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_chalkboard",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/chalkboard.png",
+      "dimensions": {
+        "width_px": 44,
+        "height_px": 27
+      },
+      "grid": {
+        "tile_width_px": 44,
+        "tile_height_px": 27,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_tools_wires_set",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/tools_wires_set.png",
+      "dimensions": {
+        "width_px": 36,
+        "height_px": 30
+      },
+      "grid": {
+        "tile_width_px": 36,
+        "tile_height_px": 30,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_trophy_case_a",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/trophy_case_a.png",
+      "dimensions": {
+        "width_px": 25,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 25,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z3_trophy_case_b",
+      "category": "prop_zone3",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone3/trophy_case_b.png",
+      "dimensions": {
+        "width_px": 25,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 25,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 3 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "tile_z4_stone_grid_top",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/stone_grid_top.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_park_path_a",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/park_path_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_park_path_b",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/park_path_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_curb_road",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/curb_road.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_wood_deck",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/wood_deck.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_cobble_a",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/cobble_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_stone_grid_bottom",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/stone_grid_bottom.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_park_grass_a",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/park_grass_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_park_grass_b",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/park_grass_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_park_grass_c",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/park_grass_c.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_wood_bridge",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/wood_bridge.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "tile_z4_cobble_b",
+      "category": "tile_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/tiles/zone4/cobble_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 32
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 32,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 base 32x32 tile."
+    },
+    {
+      "id": "prop_z4_park_bench_ornate",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/park_bench_ornate.png",
+      "dimensions": {
+        "width_px": 43,
+        "height_px": 26
+      },
+      "grid": {
+        "tile_width_px": 43,
+        "tile_height_px": 26,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_park_bench_wood",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/park_bench_wood.png",
+      "dimensions": {
+        "width_px": 43,
+        "height_px": 27
+      },
+      "grid": {
+        "tile_width_px": 43,
+        "tile_height_px": 27,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_street_lamp_tall",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/street_lamp_tall.png",
+      "dimensions": {
+        "width_px": 16,
+        "height_px": 64
+      },
+      "grid": {
+        "tile_width_px": 16,
+        "tile_height_px": 64,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_street_lamp_short",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/street_lamp_short.png",
+      "dimensions": {
+        "width_px": 11,
+        "height_px": 52
+      },
+      "grid": {
+        "tile_width_px": 11,
+        "tile_height_px": 52,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_finish_arch",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/finish_arch.png",
+      "dimensions": {
+        "width_px": 56,
+        "height_px": 55
+      },
+      "grid": {
+        "tile_width_px": 56,
+        "tile_height_px": 55,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_bike_rack",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/bike_rack.png",
+      "dimensions": {
+        "width_px": 35,
+        "height_px": 17
+      },
+      "grid": {
+        "tile_width_px": 35,
+        "tile_height_px": 17,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_trash_bin_metal",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/trash_bin_metal.png",
+      "dimensions": {
+        "width_px": 14,
+        "height_px": 25
+      },
+      "grid": {
+        "tile_width_px": 14,
+        "tile_height_px": 25,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_trash_bin_green",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/trash_bin_green.png",
+      "dimensions": {
+        "width_px": 14,
+        "height_px": 22
+      },
+      "grid": {
+        "tile_width_px": 14,
+        "tile_height_px": 22,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_hedge_long",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/hedge_long.png",
+      "dimensions": {
+        "width_px": 48,
+        "height_px": 21
+      },
+      "grid": {
+        "tile_width_px": 48,
+        "tile_height_px": 21,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_bush_flowers_row",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/bush_flowers_row.png",
+      "dimensions": {
+        "width_px": 47,
+        "height_px": 14
+      },
+      "grid": {
+        "tile_width_px": 47,
+        "tile_height_px": 14,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_iron_fence_a",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/iron_fence_a.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 18
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 18,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_iron_fence_b",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/iron_fence_b.png",
+      "dimensions": {
+        "width_px": 32,
+        "height_px": 18
+      },
+      "grid": {
+        "tile_width_px": 32,
+        "tile_height_px": 18,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_park_tree_a",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/park_tree_a.png",
+      "dimensions": {
+        "width_px": 36,
+        "height_px": 47
+      },
+      "grid": {
+        "tile_width_px": 36,
+        "tile_height_px": 47,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_park_tree_b",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/park_tree_b.png",
+      "dimensions": {
+        "width_px": 35,
+        "height_px": 47
+      },
+      "grid": {
+        "tile_width_px": 35,
+        "tile_height_px": 47,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "prop_z4_park_stone_wall",
+      "category": "prop_zone4",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_shqdwxshqdwxshqd.png",
+      "processed_path": "games/pyquest/assets/processed/props/zone4/park_stone_wall.png",
+      "dimensions": {
+        "width_px": 51,
+        "height_px": 18
+      },
+      "grid": {
+        "tile_width_px": 51,
+        "tile_height_px": 18,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Zone 4 prop scaled proportionally to 32px tile grid."
+    },
+    {
+      "id": "bg_zone1_gate",
+      "category": "background",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_odwfy4odwfy4odwf.jpeg",
+      "processed_path": "games/pyquest/assets/processed/backgrounds/bg_zone1_gate.png",
+      "dimensions": {
+        "width_px": 480,
+        "height_px": 270
+      },
+      "grid": {
+        "tile_width_px": 480,
+        "tile_height_px": 270,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": false,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Full 16:9 zone scene resized via nearest-neighbor."
+    },
+    {
+      "id": "bg_zone2_canteen",
+      "category": "background",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_dmq6fidmq6fidmq6.jpeg",
+      "processed_path": "games/pyquest/assets/processed/backgrounds/bg_zone2_canteen.png",
+      "dimensions": {
+        "width_px": 480,
+        "height_px": 270
+      },
+      "grid": {
+        "tile_width_px": 480,
+        "tile_height_px": 270,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": false,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Full 16:9 zone scene resized via nearest-neighbor."
+    },
+    {
+      "id": "bg_zone3_club",
+      "category": "background",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_xxfo0jxxfo0jxxfo.jpeg",
+      "processed_path": "games/pyquest/assets/processed/backgrounds/bg_zone3_club.png",
+      "dimensions": {
+        "width_px": 480,
+        "height_px": 270
+      },
+      "grid": {
+        "tile_width_px": 480,
+        "tile_height_px": 270,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": false,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Full 16:9 zone scene resized via nearest-neighbor."
+    },
+    {
+      "id": "bg_zone4_park",
+      "category": "background",
+      "raw_path": "games/pyquest/assets/raw/Gemini_Generated_Image_qbkmccqbkmccqbkm.jpeg",
+      "processed_path": "games/pyquest/assets/processed/backgrounds/bg_zone4_park.png",
+      "dimensions": {
+        "width_px": 480,
+        "height_px": 270
+      },
+      "grid": {
+        "tile_width_px": 480,
+        "tile_height_px": 270,
+        "columns": 1,
+        "rows": 1
+      },
+      "transparency": {
+        "has_alpha": false,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": "Full 16:9 zone scene resized via nearest-neighbor."
+    }
+  ]
+}

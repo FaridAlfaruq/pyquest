@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "game_id": "",
+  "assets": [
+    {
+      "id": "",
+      "category": "",
+      "raw_path": "",
+      "processed_path": "",
+      "dimensions": {
+        "width_px": 0,
+        "height_px": 0
+      },
+      "grid": {
+        "tile_width_px": 0,
+        "tile_height_px": 0,
+        "columns": 0,
+        "rows": 0
+      },
+      "transparency": {
+        "has_alpha": true,
+        "transparent_color": null
+      },
+      "scaling": "nearest-neighbor",
+      "preserve_original": true,
+      "notes": ""
+    }
+  ]
+}
