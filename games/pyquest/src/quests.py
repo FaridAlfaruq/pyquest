@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,39 @@ class QuestDefinition:
     hud_icons: list[str] = field(default_factory=list)
     success_animation: str = "wave"
     expected_output: str = ""
+    # Optional NPC dialogue (roadmap F1.4): short lines before the quest and one reaction after passing.
+    dialogue_intro: tuple[str, ...] = ()
+    dialogue_done: str = ""
+    # Closing cutscene lines shown once after the level's final quest is first cleared (roadmap F2.2).
+    dialogue_finale: tuple[str, ...] = ()
 
+
+
+def apply_story(
+    quests: list[QuestDefinition],
+    beats: dict[int, tuple[tuple[str, ...], str]],
+    finale: tuple[str, ...],
+) -> list[QuestDefinition]:
+    """Attach per-zone story beats: intro on each zone's first quest, done line on its last, finale on the last quest."""
+    by_order = sorted(quests, key=lambda q: q.order)
+    first = {}
+    last = {}
+    for q in by_order:
+        first.setdefault(q.zone, q.id)
+        last[q.zone] = q.id
+    final_id = by_order[-1].id
+    out = []
+    for q in quests:
+        intro, done = beats.get(q.zone, ((), ""))
+        changes = {}
+        if q.id == first[q.zone] and intro:
+            changes["dialogue_intro"] = intro
+        if q.id == last[q.zone] and done:
+            changes["dialogue_done"] = done
+        if q.id == final_id:
+            changes["dialogue_finale"] = finale
+        out.append(replace(q, **changes) if changes else q)
+    return out
 
 LEVEL1_QUESTS: list[QuestDefinition] = [
     QuestDefinition(

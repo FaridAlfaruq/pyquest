@@ -172,6 +172,10 @@ def test_level3_normal_and_hard_oop_overlay_and_isolation() -> None:
     assert quests[0]["id"] == "l3n01"
     assert engine.get_quest("l3n15")["level"] == 3
 
+    # l3n15 is in Zone 3: zone lock (F2.1) needs Zones 1-2 cleared first.
+    earlier = {q["id"] for q in quests if q["zone"] < 3}
+    engine.progress.completed_quests |= earlier
+
     res = engine.submit(
         "l3n15",
         "class Box:\n    def __init__(self, x, y, w, h):\n        self.x = x\n        self.y = y\n        self.w = w\n        self.h = h\n    def hit(self, mx, my):\n        return self.x <= mx <= self.x + self.w and self.y <= my <= self.y + self.h\nprint(Box(100, 80, 120, 50).hit(150, 100))",
@@ -191,7 +195,7 @@ def test_level3_normal_and_hard_oop_overlay_and_isolation() -> None:
 
     engine.set_level_mode(3, "normal", l3n_saved)
     assert engine.progress.xp == 80
-    assert engine.progress.completed_quests == {"l3n15"}
+    assert engine.progress.completed_quests == earlier | {"l3n15"}
 
 
 def test_world_state_persistence_and_code_driven_prop_effects() -> None:
@@ -223,8 +227,25 @@ def test_world_state_persistence_and_code_driven_prop_effects() -> None:
     assert reset_snapshot["world_state"] == {}
 
 
+ZONE4_NPC_BY_LEVEL = {1: "npc_owl_ranger", 2: "npc_owl_ranger", 3: "npc_turtle_judge", 4: "npc_badger_guard", 5: "npc_dragon_ember"}
+
+# Roadmap F1.3: themed levels give each zone's quests to exactly one guest NPC (must match LEVEL_THEMES in world_map.js).
+GUEST_NPCS_BY_LEVEL = {
+    3: {1: "npc_beaver_builder", 2: "npc_hamster_coder", 3: "npc_parrot_designer", 4: "npc_turtle_judge"},
+    4: {1: "npc_meerkat_detective", 2: "npc_robo_hedgehog", 3: "npc_bat_nightvision", 4: "npc_badger_guard"},
+    5: {1: "npc_firefly_tracker", 2: "npc_gecko_painter", 3: "npc_chameleon_maskmaker", 4: "npc_dragon_ember"},
+}
+
+
+def test_themed_levels_assign_each_zone_to_its_guest_npc() -> None:
+    for level, guests in GUEST_NPCS_BY_LEVEL.items():
+        for mode in ("normal", "hard"):
+            for q in PyQuestEngine(level=level, mode=mode).list_quests():
+                assert q["npc_id"] == guests[q["zone"]], f"{q['id']} ({mode}) should belong to {guests[q['zone']]}"
+
+
 def test_list_quests_exposes_zone_dedicated_npc_ids_across_all_levels_and_modes() -> None:
-    for level in (1, 2, 3):
+    for level in (1, 2, 3, 4, 5):
         for mode in ("normal", "hard"):
             engine = PyQuestEngine(level=level, mode=mode)
             quests = engine.list_quests()
@@ -237,6 +258,150 @@ def test_list_quests_exposes_zone_dedicated_npc_ids_across_all_levels_and_modes(
                 zone_npcs.setdefault(q["zone"], set()).add(npc_id)
 
             assert set(zone_npcs.keys()) == {1, 2, 3, 4}
-            assert zone_npcs[4] == {"npc_owl_ranger"}
+            assert zone_npcs[4] == {ZONE4_NPC_BY_LEVEL[level]}
             for npc_id, zones in npc_zones.items():
                 assert len(zones) == 1, f"{npc_id} spans multiple zones in L{level} {mode}: {zones}"
+
+
+def test_ai1_and_ai2_normal_hard_isolation_and_no_double_xp() -> None:
+    engine = PyQuestEngine(level=4, mode="normal")
+    assert engine.default_quest_id() == "ai1n01"
+    assert len(engine.list_quests()) == 16
+
+    code = 'def predict_ripe(s, c):\n    return "Ripe" if s >= 7 and c >= 6 else "Unripe"\nprint(predict_ripe(8, 7))'
+    r1 = engine.submit("ai1n01", code)
+    assert r1["passed"] is True and r1["first_clear"] is True and r1["xp_awarded"] == 40
+    r2 = engine.submit("ai1n01", code)
+    assert r2["passed"] is True and r2["first_clear"] is False and r2["xp_awarded"] == 0
+    assert r2["total_xp"] == 40
+
+    ai1_saved = engine.export_progress()
+    engine.set_level_mode(5, "hard", None)
+    assert engine.default_quest_id() == "ai2h01"
+    assert engine.progress.xp == 0
+    assert len(engine.list_quests()) == 16
+
+    engine.set_level_mode(4, "normal", ai1_saved)
+    assert engine.progress.xp == 40
+    assert engine.progress.completed_quests == {"ai1n01"}
+
+
+def test_engine_boot_levels_1_to_3_does_not_import_numpy() -> None:
+    import subprocess
+
+    script = (
+        "import sys; "
+        "from games.pyquest.src.engine import PyQuestEngine; "
+        "e = PyQuestEngine(level=1, mode='normal'); "
+        "e.submit('q01', 'print(\"Hello Cobe\")'); "
+        "e.set_level_mode(2, 'normal', None); "
+        "e.set_level_mode(3, 'normal', None); "
+        "assert 'numpy' not in sys.modules; "
+        "assert 'games.pyquest.src.ai1_validator' not in sys.modules; "
+        "assert 'games.pyquest.src.ai2_validator' not in sys.modules"
+    )
+    proc = subprocess.run([sys.executable, "-c", script], cwd=str(ROOT_DIR), capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr
+
+
+def test_quest_dialogue_fields_default_empty_and_serialize() -> None:
+    import dataclasses
+
+    engine = PyQuestEngine(level=1)
+    q = engine.get_quest("q01")
+    assert q["dialogue_intro"] == [] and q["dialogue_done"] == ""
+
+    base = engine._quest_list()[0]
+    talky = dataclasses.replace(base, dialogue_intro=("Hi Cobe!", "Ready?"), dialogue_done="Great job!")
+    data = engine._serialize_quest(talky)
+    assert data["dialogue_intro"] == ["Hi Cobe!", "Ready?"]
+    assert data["dialogue_done"] == "Great job!"
+
+
+def test_all_quest_dialogue_follows_age_guardrails() -> None:
+    # Roadmap §4: players are 10-14, so dialogue stays short (max 3 lines, max 15 words each).
+    for level in (1, 2, 3, 4, 5):
+        for mode in ("normal", "hard"):
+            engine = PyQuestEngine(level=level, mode=mode)
+            for quest in engine._quest_list():
+                assert isinstance(quest.dialogue_intro, tuple)
+                assert len(quest.dialogue_intro) <= 3, quest.id
+                assert len(quest.dialogue_finale) <= 3, quest.id
+                for line in (*quest.dialogue_intro, quest.dialogue_done, *quest.dialogue_finale):
+                    assert len(line.split()) <= 15, f"{quest.id}: dialogue line too long: {line!r}"
+
+
+def test_themed_levels_tell_a_story_per_zone_with_one_finale() -> None:
+    for level in (3, 4, 5):
+        for mode in ("normal", "hard"):
+            quests = sorted(PyQuestEngine(level=level, mode=mode)._quest_list(), key=lambda q: q.order)
+            for zone in (1, 2, 3, 4):
+                in_zone = [q for q in quests if q.zone == zone]
+                assert in_zone[0].dialogue_intro, f"L{level} {mode} Z{zone}: first quest needs a story intro"
+                assert in_zone[-1].dialogue_done, f"L{level} {mode} Z{zone}: last quest needs a done line"
+            finales = [q.id for q in quests if q.dialogue_finale]
+            assert finales == [quests[-1].id], f"L{level} {mode}: finale only on the final quest"
+            assert PyQuestEngine(level=level, mode=mode).get_quest(quests[-1].id)["dialogue_finale"]
+            listed = {q["id"]: q for q in PyQuestEngine(level=level, mode=mode).list_quests()}
+            assert listed[quests[0].id]["dialogue_intro"] == list(quests[0].dialogue_intro)
+    for level in (1, 2):
+        assert not any(q.dialogue_finale or q.dialogue_intro for q in PyQuestEngine(level=level)._quest_list())
+
+
+L3N15_SOLUTION = "class Box:\n    def __init__(self, x, y, w, h):\n        self.x = x\n        self.y = y\n        self.w = w\n        self.h = h\n    def hit(self, mx, my):\n        return self.x <= mx <= self.x + self.w and self.y <= my <= self.y + self.h\nprint(Box(100, 80, 120, 50).hit(150, 100))"
+
+
+def _zone_ids(engine: PyQuestEngine, zone: int) -> set[str]:
+    return {q["id"] for q in engine.list_quests() if q["zone"] == zone}
+
+
+def test_zone_lock_blocks_valid_code_and_grants_no_xp() -> None:
+    engine = PyQuestEngine(level=3, mode="normal")
+    res = engine.submit("l3n15", L3N15_SOLUTION)  # correct code, but Zone 3 is locked
+    assert res["passed"] is False
+    assert res["error_type"] == "ZoneLocked"
+    assert "Zone 1" in res["feedback"]
+    assert res["xp_awarded"] == 0 and res["total_xp"] == 0
+    assert "l3n15" not in engine.progress.completed_quests
+    assert engine.get_quest("l3n15")["locked_by_zone"] == 1
+
+
+def test_zone_lock_rejects_before_running_code() -> None:
+    engine = PyQuestEngine(level=4, mode="normal")
+    zone2_quest = sorted(_zone_ids(engine, 2))[0]
+    res = engine.submit(zone2_quest, "def broken(:\n")  # syntax error must not even be parsed
+    assert res["error_type"] == "ZoneLocked"
+    assert res["stdout"] == ""
+
+
+def test_zone_lock_opens_zone_by_zone_and_still_blocks_double_xp() -> None:
+    engine = PyQuestEngine(level=3, mode="normal")
+    flags = {q["id"]: q["locked_by_zone"] for q in engine.list_quests()}
+    assert all(flags[qid] is None for qid in _zone_ids(engine, 1))
+    assert all(flags[qid] == 1 for qid in _zone_ids(engine, 3))
+
+    engine.progress.completed_quests |= _zone_ids(engine, 1)
+    flags = {q["id"]: q["locked_by_zone"] for q in engine.list_quests()}
+    assert all(flags[qid] is None for qid in _zone_ids(engine, 2))
+    assert all(flags[qid] == 2 for qid in _zone_ids(engine, 3))  # one unfinished zone still blocks
+    assert engine.submit("l3n15", L3N15_SOLUTION)["error_type"] == "ZoneLocked"
+
+    engine.progress.completed_quests |= _zone_ids(engine, 2)
+    first = engine.submit("l3n15", L3N15_SOLUTION)
+    again = engine.submit("l3n15", L3N15_SOLUTION)
+    assert first["passed"] is True and first["xp_awarded"] == 80
+    assert again["passed"] is True and again["xp_awarded"] == 0 and again["total_xp"] == 80
+
+
+def test_zone_lock_wrong_code_in_open_zone_still_fails_normally() -> None:
+    engine = PyQuestEngine(level=3, mode="normal")
+    engine.progress.completed_quests |= _zone_ids(engine, 1) | _zone_ids(engine, 2)
+    res = engine.submit("l3n15", 'print("True")')  # hardcoded output, no class
+    assert res["passed"] is False and res["error_type"] != "ZoneLocked" and res["xp_awarded"] == 0
+
+
+def test_levels_1_and_2_have_no_zone_lock() -> None:
+    for level in (1, 2):
+        for mode in ("normal", "hard"):
+            engine = PyQuestEngine(level=level, mode=mode)
+            assert all(q["locked_by_zone"] is None for q in engine.list_quests())

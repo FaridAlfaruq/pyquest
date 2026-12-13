@@ -1,7 +1,7 @@
 /* Dedicated Right-Side Live Task Visualization Stage with 16 Specialized Choreographies (All 100 Normal/Hard Quests). */
 
-import { NPC_META } from "./world_map.js?v=12";
-import { PAL, box, circle, drawCodeCobe, drawCodeNpc, drawPixelItem, px } from "./pixel_art.js?v=12";
+import { NPC_META } from "./world_map.js?v=23";
+import { PAL, box, circle, drawCodeCobe, drawCodeNpc, drawPixelItem, px } from "./pixel_art.js?v=23";
 
 const STAGE_W = 280;
 const STAGE_H = 168;
@@ -96,6 +96,78 @@ const QUEST_STAGE_MAP = {
   l3h07: { template: "module_math_lab", mode: "sqrt_dist", caption: "Point Distance Method" },
   l3h08: { template: "module_math_lab", mode: "random_pick", caption: "No-Repeat Random Draw" },
   l3h09: { template: "module_math_lab", mode: "rect_widget", caption: "MovingBox Subclass Rect" },
+
+  // AI 1 Normal (Meetings 1-8)
+  ai1n01: { template: "logic_switch_gate", mode: "ai_rule", caption: "ML Ripeness Rule Classifier" },
+  ai1n02: { template: "list_conveyor", mode: "split", caption: "80/20 Train/Test Split" },
+  ai1n03: { template: "oop_spawn_pad", mode: "class_init", caption: "Robot Class Blueprint" },
+  ai1n04: { template: "oop_spawn_pad", mode: "inherit", caption: "DroneBot super() Inheritance" },
+  ai1n05: { template: "pixel_matrix_stage", mode: "ttt", caption: "NumPy 3x3 Game Grid" },
+  ai1n06: { template: "pixel_matrix_stage", mode: "ttt", caption: "Tic-Tac-Toe Row/Col Judge" },
+  ai1n07: { template: "opencv_studio_stage", mode: "crop", caption: "OpenCV Crop & Resize", camMode: "blur" },
+  ai1n08: { template: "opencv_studio_stage", mode: "blur", caption: "Blur & Circular Mask", camMode: "blur" },
+  ai1n09: { template: "opencv_studio_stage", mode: "canny", caption: "Grayscale & Canny Edges", camMode: "canny" },
+  ai1n10: { template: "opencv_studio_stage", mode: "cartoon", caption: "Color Mask & Cartoonizer", camMode: "cartoon" },
+  ai1n11: { template: "detector_tracker_stage", mode: "face", caption: "Caffe Face Detection", camMode: "face_detect" },
+  ai1n12: { template: "detector_tracker_stage", mode: "face", caption: "Video Stream Face Counter", camMode: "face_detect" },
+  ai1n13: { template: "detector_tracker_stage", mode: "ssd", caption: "MobileNetSSD Detector", camMode: "ssd" },
+  ai1n14: { template: "detector_tracker_stage", mode: "ssd", caption: "Video SSD Object Tally", camMode: "ssd" },
+  ai1n15: { template: "opencv_studio_stage", mode: "portrait", caption: "Portrait Vision Review", camMode: "face_detect" },
+  ai1n16: { template: "detector_tracker_stage", mode: "ssd", caption: "SmartCamera Exam", camMode: "ssd" },
+
+  // AI 1 Hard (Meetings 1-8)
+  ai1h01: { template: "logic_switch_gate", mode: "accuracy", caption: "Model Accuracy Scorer" },
+  ai1h02: { template: "energy_telemetry", mode: "scale", caption: "Zero-Safe MinMax Scaler" },
+  ai1h03: { template: "oop_spawn_pad", mode: "battle", caption: "OOP Character Combat" },
+  ai1h04: { template: "oop_spawn_pad", mode: "inherit", caption: "Polymorphic Entity Turn" },
+  ai1h05: { template: "pixel_matrix_stage", mode: "tensor", caption: "3D BGR-to-RGB Tensor" },
+  ai1h06: { template: "pixel_matrix_stage", mode: "ttt", caption: "Full NumPy Tic-Tac-Toe" },
+  ai1h07: { template: "opencv_studio_stage", mode: "augment", caption: "Bounds-Safe Augmenter", camMode: "cartoon" },
+  ai1h08: { template: "opencv_studio_stage", mode: "blur", caption: "Pure-NumPy 3x3 Box Blur", camMode: "blur" },
+  ai1h09: { template: "opencv_studio_stage", mode: "canny", caption: "Luminosity & Contours", camMode: "canny" },
+  ai1h10: { template: "opencv_studio_stage", mode: "cartoon", caption: "Color Quantizer Cartoon", camMode: "cartoon" },
+  ai1h11: { template: "detector_tracker_stage", mode: "nms", caption: "IoU & Non-Max Suppression", camMode: "face_detect" },
+  ai1h12: { template: "detector_tracker_stage", mode: "face", caption: "VideoFaceMonitor Class", camMode: "face_detect" },
+  ai1h13: { template: "detector_tracker_stage", mode: "ssd", caption: "Top-K Per-Class SSD", camMode: "ssd" },
+  ai1h14: { template: "detector_tracker_stage", mode: "roi", caption: "Zone Intrusion ROI", camMode: "ssd" },
+  ai1h15: { template: "opencv_studio_stage", mode: "cartoon", caption: "Portrait-Focus Cartoon", camMode: "cartoon" },
+  ai1h16: { template: "detector_tracker_stage", mode: "ssd", caption: "AIInspector Hard Exam", camMode: "ssd" },
+
+  // AI 2 Normal (Meetings 9-16)
+  ai2n01: { template: "detector_tracker_stage", mode: "contour", caption: "Threshold & Contours", camMode: "tracker" },
+  ai2n02: { template: "module_math_lab", mode: "sqrt_dist", caption: "Centroid & Euclidean Dist" },
+  ai2n03: { template: "detector_tracker_stage", mode: "tracker", caption: "EuclideanDistTracker", camMode: "tracker" },
+  ai2n04: { template: "detector_tracker_stage", mode: "tracker", caption: "Tracking ID Markers", camMode: "tracker" },
+  ai2n05: { template: "mediapipe_ar_stage", mode: "hand", caption: "MediaPipe Hand Landmark", camMode: "hand_painter" },
+  ai2n06: { template: "mediapipe_ar_stage", mode: "hand", caption: "enumerate() Hand Positions", camMode: "hand_painter" },
+  ai2n07: { template: "mediapipe_ar_stage", mode: "painter", caption: "Virtual Painter Modes", camMode: "hand_painter" },
+  ai2n08: { template: "opencv_studio_stage", mode: "mask", caption: "Video Frame Masking", camMode: "hand_painter" },
+  ai2n09: { template: "mediapipe_ar_stage", mode: "pig", caption: "Pig Nose Landmarks", camMode: "face_mesh_pig" },
+  ai2n10: { template: "mediapipe_ar_stage", mode: "pig", caption: "Pig Nose Overlay Mask", camMode: "face_mesh_pig" },
+  ai2n11: { template: "mediapipe_ar_stage", mode: "face_mesh", caption: "FaceMeshDetector Class", camMode: "face_mesh_dragon" },
+  ai2n12: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Dragon Mask Anchor", camMode: "face_mesh_dragon" },
+  ai2n13: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Mouth & Eye Openness", camMode: "face_mesh_dragon" },
+  ai2n14: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Dragon Fire Masking", camMode: "face_mesh_dragon" },
+  ai2n15: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Gesture Filter Switch", camMode: "face_mesh_dragon" },
+  ai2n16: { template: "mediapipe_ar_stage", mode: "dragon", caption: "ARFilterStudio Exam", camMode: "face_mesh_dragon" },
+
+  // AI 2 Hard (Meetings 9-16)
+  ai2h01: { template: "detector_tracker_stage", mode: "contour", caption: "Motion Diff & Aspect", camMode: "tracker" },
+  ai2h02: { template: "module_math_lab", mode: "sqrt_dist", caption: "1-to-1 Centroid Matcher" },
+  ai2h03: { template: "detector_tracker_stage", mode: "tracker", caption: "Trail & Expiry Tracker", camMode: "tracker" },
+  ai2h04: { template: "detector_tracker_stage", mode: "tracker", caption: "Anti-Double-Count Traffic", camMode: "tracker" },
+  ai2h05: { template: "mediapipe_ar_stage", mode: "hand", caption: "HandDetector OOP Class", camMode: "hand_painter" },
+  ai2h06: { template: "mediapipe_ar_stage", mode: "hand", caption: "Left/Right 5-Finger Check", camMode: "hand_painter" },
+  ai2h07: { template: "mediapipe_ar_stage", mode: "painter", caption: "Stateful VirtualPainter", camMode: "hand_painter" },
+  ai2h08: { template: "opencv_studio_stage", mode: "mask", caption: "Alpha-Masked Blend", camMode: "hand_painter" },
+  ai2h09: { template: "mediapipe_ar_stage", mode: "face_mesh", caption: "Eye Distance & Tilt", camMode: "face_mesh_pig" },
+  ai2h10: { template: "mediapipe_ar_stage", mode: "pig", caption: "Edge-Safe Pig Nose", camMode: "face_mesh_pig" },
+  ai2h11: { template: "mediapipe_ar_stage", mode: "face_mesh", caption: "4-Zone Facial Partition", camMode: "face_mesh_dragon" },
+  ai2h12: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Multi-Face Dragon Engine", camMode: "face_mesh_dragon" },
+  ai2h13: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Scale-Free Mouth & Eye", camMode: "face_mesh_dragon" },
+  ai2h14: { template: "mediapipe_ar_stage", mode: "dragon", caption: "Dragon Fire Streak", camMode: "face_mesh_dragon" },
+  ai2h15: { template: "detector_tracker_stage", mode: "tracker", caption: "Pinch-Lock Tracker", camMode: "hand_painter" },
+  ai2h16: { template: "mediapipe_ar_stage", mode: "dragon", caption: "AIVisionDirector Boss", camMode: "face_mesh_dragon" },
 };
 
 function resolveQuestStageSpec(quest) {
@@ -144,10 +216,20 @@ export class TaskStageVisualizer {
     this.machineSpin = 0;
     this.wheelAngle = 0;
     this.oopOverlay = null;
+    this.aiPayload = {};
+    this.camPaused = false;
     this.particles = [];
     this.shockwaves = [];
     this.flyingItems = [];
     this.labels = [];
+  }
+
+  setCamPaused(paused) {
+    this.camPaused = Boolean(paused);
+  }
+
+  getCameraMode() {
+    return (this.spec && this.spec.camMode) || null;
   }
 
   setStatus(kind, text) {
@@ -180,6 +262,7 @@ export class TaskStageVisualizer {
     this.machineSpin = 0;
     this.wheelAngle = 0;
     this.oopOverlay = null;
+    this.aiPayload = {};
     this.particles = [];
     this.shockwaves = [];
     this.flyingItems = [];
@@ -268,6 +351,10 @@ export class TaskStageVisualizer {
     } else if (tpl === "module_math_lab") {
       this.labels = [
         { xPct: 50, yPct: 14, text: this.spec.caption || "Module Lab", tone: "cyan" },
+      ];
+    } else if (tpl === "pixel_matrix_stage" || tpl === "opencv_studio_stage" || tpl === "detector_tracker_stage" || tpl === "mediapipe_ar_stage") {
+      this.labels = [
+        { xPct: 50, yPct: 12, text: this.spec.caption || "AI Vision Lab", tone: "cyan" },
       ];
     } else {
       this.labels = [
@@ -532,6 +619,14 @@ export class TaskStageVisualizer {
       ];
       this._renderDomLabels();
       this._burst(140, 92, "#4ade80");
+    } else if (tpl === "pixel_matrix_stage" || tpl === "opencv_studio_stage" || tpl === "detector_tracker_stage" || tpl === "mediapipe_ar_stage") {
+      this.aiPayload = vd || {};
+      this.phase = "success";
+      this.labels = [
+        { xPct: 50, yPct: 12, text: `${this.spec.caption}: ${outSummary}`.slice(0, 34), tone: "green" },
+      ];
+      this._renderDomLabels();
+      this._burst(140, 88, "#38bdf8");
     } else {
       this.oopOverlay = vd.oop_overlay || null;
       this.phase = "success";
@@ -618,12 +713,169 @@ export class TaskStageVisualizer {
     px(c, 8, 8, 4, 4, pulse ? "#4ade80" : "#15803d");
   }
 
+  _drawVisionGrid(c, frameData, ox, oy, drawSize) {
+    if (!frameData || !Array.isArray(frameData.rgb) || !frameData.w || !frameData.h) return false;
+    const cell = Math.max(2, Math.floor(drawSize / Math.max(frameData.w, frameData.h)));
+    const startX = ox + Math.floor((drawSize - frameData.w * cell) / 2);
+    const startY = oy + Math.floor((drawSize - frameData.h * cell) / 2);
+    for (let y = 0; y < frameData.h; y += 1) {
+      for (let x = 0; x < frameData.w; x += 1) {
+        const rgb = frameData.rgb[y * frameData.w + x] || [0, 0, 0];
+        px(c, startX + x * cell, startY + y * cell, cell, cell, `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`);
+      }
+    }
+    return true;
+  }
+
   _render(t) {
+    if (this.camPaused) return;
     const c = this.ctx;
     c.imageSmoothingEnabled = false;
     const tpl = this.spec.template;
     const isFail = this.phase === "fail";
     const isOk = this.phase === "success";
+
+    if (tpl === "pixel_matrix_stage" || tpl === "opencv_studio_stage" || tpl === "detector_tracker_stage" || tpl === "mediapipe_ar_stage") {
+      this._drawTechBackdrop(c, t);
+      const vd = this.aiPayload || {};
+      if (tpl === "pixel_matrix_stage") {
+        const mat = Array.isArray(vd.matrix) ? vd.matrix : [[1, 0, -1], [0, 1, 0], [0, 0, 0]];
+        const rows = mat.length || 3;
+        const cols = (mat[0] && mat[0].length) || 3;
+        const cw = Math.min(34, Math.floor(126 / cols));
+        const ch = Math.min(30, Math.floor(108 / rows));
+        const ox = Math.floor((STAGE_W - cols * cw) / 2);
+        const oy = 38;
+        box(c, ox - 8, oy - 6, cols * cw + 16, rows * ch + 12, "#0f172a", "#38bdf8");
+        const winSet = new Set((vd.win_line || []).map(([r, col]) => `${r},${col}`));
+        for (let r = 0; r < rows; r += 1) {
+          for (let col = 0; col < cols; col += 1) {
+            const val = mat[r][col];
+            const sx = ox + col * cw;
+            const sy = oy + r * ch;
+            const isWin = winSet.has(`${r},${col}`);
+            const bg = isWin ? "#22c55e" : val === 1 ? "#1d4ed8" : val === -1 ? "#991b1b" : "#1e293b";
+            box(c, sx + 2, sy + 2, cw - 4, ch - 4, bg, "#0f172a");
+            if (val === 1) {
+              px(c, sx + 8, sy + 7, cw - 16, 2, "#fde047");
+              px(c, sx + 8, sy + ch - 9, cw - 16, 2, "#fde047");
+            } else if (val === -1) {
+              circle(c, sx + Math.floor(cw / 2), sy + Math.floor(ch / 2), 6, "#fca5a5");
+            } else if (typeof val === "number" && val > 1) {
+              px(c, sx + 6, sy + 6, cw - 12, ch - 12, `rgb(${Math.min(255, val)},180,255)`);
+            }
+          }
+        }
+      } else if (tpl === "opencv_studio_stage") {
+        box(c, 24, 38, 96, 96, "#0f172a", "#38bdf8");
+        box(c, 160, 38, 96, 96, "#0f172a", isOk ? "#4ade80" : "#facc15");
+        px(c, 128, 84, 24, 4, "#38bdf8");
+        const drewBefore = this._drawVisionGrid(c, vd.before_frame, 32, 46, 80);
+        const drewAfter = this._drawVisionGrid(c, vd.after_frame, 168, 46, 80);
+        if (!drewBefore) {
+          px(c, 40, 54, 64, 64, "#3b82f6");
+          px(c, 52, 66, 40, 40, "#22c55e");
+          px(c, 68, 82, 8, 8, "#facc15");
+        }
+        if (!drewAfter) {
+          const mode = this.spec.mode;
+          if (mode === "canny") {
+            box(c, 184, 62, 48, 48, "#0f172a", "#38bdf8");
+          } else if (mode === "blur") {
+            px(c, 176, 54, 64, 64, "#60a5fa");
+            px(c, 188, 66, 40, 40, "#4ade80");
+          } else {
+            px(c, 176, 54, 64, 64, "#2563eb");
+            box(c, 188, 66, 40, 40, "#16a34a", "#0f172a");
+          }
+        }
+      } else if (tpl === "detector_tracker_stage") {
+        box(c, 26, 36, 228, 114, "#0f172a", "#38bdf8");
+        const fw = vd.frame_w || 100;
+        const fh = vd.frame_h || 100;
+        if (Array.isArray(vd.roi) && vd.roi.length === 4) {
+          const [rx1, ry1, rx2, ry2] = vd.roi;
+          c.strokeStyle = "#ef4444";
+          c.lineWidth = 2;
+          c.strokeRect(32 + (rx1 / fw) * 216, 42 + (ry1 / fh) * 102, ((rx2 - rx1) / fw) * 216, ((ry2 - ry1) / fh) * 102);
+        }
+        const tracks = Array.isArray(vd.tracks) ? vd.tracks : [];
+        if (tracks.length) {
+          tracks.forEach((tr, idx) => {
+            const col = idx % 2 === 0 ? "#4ade80" : "#facc15";
+            const [bx, by, bw, bh] = tr.box || [20, 20, 20, 20];
+            c.strokeStyle = col;
+            c.lineWidth = 2;
+            c.strokeRect(32 + (bx / fw) * 216, 42 + (by / fh) * 102, Math.max(14, (bw / fw) * 216), Math.max(14, (bh / fh) * 102));
+            c.fillStyle = col;
+            c.font = "bold 9px monospace";
+            c.fillText(`ID ${tr.id}`, 34 + (bx / fw) * 216, 40 + (by / fh) * 102);
+          });
+        } else {
+          const boxes = Array.isArray(vd.boxes) && vd.boxes.length
+            ? vd.boxes
+            : [{ x1: 18, y1: 22, x2: 52, y2: 78, label: this.spec.mode === "ssd" ? "person 92%" : "face 95%" }];
+          boxes.forEach((b, idx) => {
+            const x = 32 + (b.x1 / fw) * 216;
+            const y = 42 + (b.y1 / fh) * 102;
+            const w = Math.max(18, ((b.x2 - b.x1) / fw) * 216);
+            const h = Math.max(18, ((b.y2 - b.y1) / fh) * 102);
+            const col = idx % 2 === 0 ? "#4ade80" : "#38bdf8";
+            c.strokeStyle = col;
+            c.lineWidth = 2;
+            c.strokeRect(x, y, w, h);
+            c.fillStyle = col;
+            c.font = "bold 9px monospace";
+            c.fillText(String(b.label || "obj"), x + 2, Math.max(48, y - 3));
+          });
+        }
+      } else {
+        box(c, 30, 36, 220, 114, "#0f172a", "#38bdf8");
+        const mode = vd.ar_mode || this.spec.mode;
+        if (mode === "hand" || mode === "painter") {
+          const fingers = Array.isArray(vd.fingers) ? vd.fingers : [0, 1, 1, 0, 0];
+          const palmX = 140;
+          const palmY = 122;
+          const tips = [[104, 96], [122, 62], [140, 56], [158, 66], [174, 80]];
+          tips.forEach(([tx, ty], i) => {
+            const up = Boolean(fingers[i]);
+            const endY = up ? ty : palmY - 12;
+            c.strokeStyle = up ? "#4ade80" : "#64748b";
+            c.lineWidth = 3;
+            c.beginPath();
+            c.moveTo(palmX, palmY);
+            c.lineTo(tx, endY);
+            c.stroke();
+            circle(c, tx, endY, 4, up ? "#fde047" : "#94a3b8");
+          });
+          if (mode === "painter") {
+            px(c, 42, 42, 48, 12, "#f472b6");
+            px(c, 98, 42, 48, 12, "#38bdf8");
+            px(c, 154, 42, 48, 12, "#4ade80");
+          }
+        } else {
+          c.strokeStyle = "#38bdf8";
+          c.lineWidth = 2;
+          c.strokeRect(102, 48, 76, 88);
+          px(c, 116, 72, 14, 6, "#fde047");
+          px(c, 150, 72, 14, 6, "#fde047");
+          if (mode === "pig") {
+            circle(c, 140, 96, 12, "#f9a8d4");
+            px(c, 134, 94, 4, 5, "#831843");
+            px(c, 142, 94, 4, 5, "#831843");
+          } else {
+            const open = Boolean(vd.mouth_open) || isOk || Math.sin(t * 3) > 0.2;
+            box(c, 122, 108, 36, open ? 14 : 5, open ? "#7f1d1d" : "#475569", "#f87171");
+            if (open && mode === "dragon") {
+              circle(c, 140, 128, 11, "#f97316");
+              circle(c, 140, 132, 6, "#fef08a");
+            }
+          }
+        }
+      }
+      this._drawFx(c);
+      return;
+    }
 
     if (tpl === "matrix_grid_scanner" || tpl === "oop_spawn_pad" || tpl === "module_math_lab" || tpl === "oop_gui_arena") {
       this._drawTechBackdrop(c, t);

@@ -3,7 +3,8 @@
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js");
 
 let pyodide = null;
-const ASSET_VERSION = "12";
+let numpyLoaded = false;
+const ASSET_VERSION = "23";
 
 const PY_FILES = [
   "games/shared/__init__.py",
@@ -19,6 +20,13 @@ const PY_FILES = [
   "games/pyquest/src/pyquest_ui.py",
   "games/pyquest/src/level3_quests.py",
   "games/pyquest/src/level3_validator.py",
+  "games/pyquest/src/cv2_sim.py",
+  "games/pyquest/src/mediapipe_sim.py",
+  "games/pyquest/src/ai_vision.py",
+  "games/pyquest/src/ai1_quests.py",
+  "games/pyquest/src/ai1_validator.py",
+  "games/pyquest/src/ai2_quests.py",
+  "games/pyquest/src/ai2_validator.py",
   "games/pyquest/src/engine.py",
 ];
 
@@ -32,6 +40,14 @@ function ensureDir(fs, dirPath) {
     } catch (_err) {
       // Directory already exists.
     }
+  }
+}
+
+async function ensureNumpy(level) {
+  if ((level === 4 || level === 5) && !numpyLoaded) {
+    self.postMessage({ type: "status", message: "Loading NumPy AI Engine..." });
+    await pyodide.loadPackage("numpy");
+    numpyLoaded = true;
   }
 }
 
@@ -56,8 +72,10 @@ async function initEngine(baseUrl, savedProgress, level, mode) {
     pyodide.FS.writeFile(`/pyquest/${relPath}`, text);
   }
 
+  const initialLevel = [1, 2, 3, 4, 5].includes(level) ? level : 1;
+  await ensureNumpy(initialLevel);
+
   const savedJson = savedProgress ? JSON.stringify(savedProgress) : "null";
-  const initialLevel = [1, 2, 3].includes(level) ? level : 1;
   const initialMode = mode === "hard" ? "hard" : "normal";
   const bootstrapCode = `
 import json, sys
@@ -91,8 +109,9 @@ self.onmessage = async (event) => {
       throw new Error("Python runtime is not ready.");
     }
     if (msg.type === "set_mode") {
+      const nextLevel = [1, 2, 3, 4, 5].includes(msg.level) ? msg.level : 1;
+      await ensureNumpy(nextLevel);
       const savedJson = msg.savedProgress ? JSON.stringify(msg.savedProgress) : "null";
-      const nextLevel = [1, 2, 3].includes(msg.level) ? msg.level : 1;
       const nextMode = msg.mode === "hard" ? "hard" : "normal";
       const code = `
 import json

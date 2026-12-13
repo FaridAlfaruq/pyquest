@@ -1,7 +1,7 @@
 /* Hand-crafted 480x270 Cozy Pixel Village: 16x24 cel-shaded sprites, tiled meadow grass, dithered paths, detailed architecture, and 3-pass depth split. */
 
-import { VIEW_H, VIEW_W, getZoneScene } from "./world_map.js?v=12";
-import { drawSprite } from "./sprites.js?v=12";
+import { VIEW_H, VIEW_W, getZoneScene, isZoneCleared } from "./world_map.js?v=23";
+import { drawSprite } from "./sprites.js?v=23";
 
 export const PAL = {
   ink: "#2e222f",
@@ -1090,7 +1090,102 @@ export function getZoneYEntities(zone, t, nightAmt, ws, gateOpenAnim = 0) {
     items.push({ sortY: 228, draw: (c) => drawParkBench(c, 196, 214) });
   }
 
+  // Level-theme props (roadmap F1.5); (x, y) is the bottom-center anchor.
+  // They "switch on" once the zone's quests are all done (roadmap F2.3, cosmetic only).
+  const cleared = isZoneCleared(zone);
+  for (const prop of scene.props || []) {
+    items.push({ sortY: prop.y, draw: (c) => drawThemeProp(c, prop, t, nightAmt, cleared) });
+  }
+
   return items;
+}
+
+function drawThemeProp(c, prop, t, nightAmt, cleared) {
+  const { x, y } = prop;
+  const shadowW = prop.size === "big" ? 29 : 7;
+  px(c, x - Math.floor(shadowW / 2), y - 1, shadowW, 3, "rgba(20, 30, 22, 0.28)");
+  if (prop.type === "maker_stall" || prop.type === "mask_booth") {
+    const isMask = prop.type === "mask_booth";
+    const stripeA = isMask ? "#7c3aed" : "#dc5a4c";
+    const stripeB = isMask ? "#c4b5fd" : "#f2ede2";
+    // posts + counter
+    px(c, x - 13, y - 24, 2, 24, PAL.woodDark);
+    px(c, x + 12, y - 24, 2, 24, PAL.woodDark);
+    box(c, x - 14, y - 11, 29, 11, PAL.woodMid, PAL.woodInk);
+    px(c, x - 13, y - 10, 27, 2, PAL.woodLight);
+    // striped awning with scalloped edge
+    box(c, x - 16, y - 30, 33, 7, stripeA, PAL.ink);
+    for (let i = 0; i < 4; i += 1) px(c, x - 13 + i * 8, y - 29, 4, 5, stripeB);
+    for (let i = 0; i < 8; i += 1) px(c, x - 15 + i * 4, y - 23, 3, 2, i % 2 ? stripeB : stripeA);
+    if (isMask && cleared) {
+      // festival masks hanging under the awning
+      const masks = ["#f472b6", "#facc15", "#22c55e"];
+      masks.forEach((col, i) => {
+        const mx = x - 10 + i * 8;
+        box(c, mx, y - 20, 6, 5, col, PAL.ink);
+        px(c, mx + 1, y - 18, 1, 1, PAL.ink);
+        px(c, mx + 4, y - 18, 1, 1, PAL.ink);
+      });
+    } else if (!isMask && cleared) {
+      // tiny robot pet on the counter + sign
+      box(c, x - 8, y - 18, 7, 7, PAL.concreteMid, PAL.ink);
+      px(c, x - 7, y - 16, 2, 2, "#38bdf8");
+      px(c, x - 4, y - 16, 2, 2, "#38bdf8");
+      px(c, x - 5, y - 21, 1, 3, PAL.ink);
+      px(c, x - 5, y - 22, 1, 1, Math.sin(t * 6) > 0 ? "#ef4444" : "#facc15");
+      box(c, x + 2, y - 18, 10, 7, "#fde68a", PAL.woodInk);
+      px(c, x + 4, y - 16, 6, 1, PAL.woodDark);
+      px(c, x + 4, y - 14, 4, 1, PAL.woodDark);
+    }
+  } else if (prop.type === "clue_board") {
+    // detective cork board on legs with photos and red string
+    px(c, x - 10, y - 8, 2, 8, PAL.woodDark);
+    px(c, x + 9, y - 8, 2, 8, PAL.woodDark);
+    box(c, x - 14, y - 28, 29, 21, "#c08a55", PAL.woodInk);
+    px(c, x - 13, y - 27, 27, 2, "#d9a66d");
+    if (!cleared) return; // empty board until the zone's clues are found
+    box(c, x - 11, y - 24, 7, 6, "#f8fafc", PAL.ink);
+    box(c, x + 4, y - 23, 7, 6, "#f8fafc", PAL.ink);
+    box(c, x - 4, y - 16, 7, 6, "#fef08a", PAL.ink);
+    px(c, x - 9, y - 22, 3, 2, "#a16207"); // bread photo
+    px(c, x + 6, y - 21, 3, 2, PAL.ink); // feather photo
+    c.strokeStyle = "#ef4444";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(x - 7.5, y - 18.5);
+    c.lineTo(x - 0.5, y - 12.5);
+    c.lineTo(x + 7.5, y - 17.5);
+    c.stroke();
+    px(c, x - 1, y - 14, 1, 1, "#ef4444");
+  } else if (prop.type === "flag_pole") {
+    px(c, x, y - 26, 1, 26, PAL.woodDark);
+    px(c, x - 1, y - 2, 3, 2, PAL.woodInk);
+    if (!cleared) return; // bare pole until the zone is done
+    const wave = Math.round(Math.sin(t * 3 + x) * 1);
+    c.fillStyle = prop.color || "#facc15";
+    c.beginPath();
+    c.moveTo(x + 1, y - 26);
+    c.lineTo(x + 11, y - 22 + wave);
+    c.lineTo(x + 1, y - 18);
+    c.fill();
+  } else if (prop.type === "cctv_pole") {
+    px(c, x, y - 24, 2, 24, PAL.concreteDark);
+    px(c, x - 1, y - 2, 4, 2, PAL.slatePad);
+    box(c, x - 6, y - 28, 9, 5, PAL.concreteLight, PAL.ink);
+    px(c, x - 8, y - 27, 3, 3, PAL.slatePad); // lens
+    px(c, x + 1, y - 27, 1, 1, !cleared ? "#4b5563" : Math.floor(t * 2) % 2 ? "#ef4444" : "#7f1d1d"); // record LED blinks once the zone is done
+  } else if (prop.type === "lantern_post") {
+    px(c, x, y - 26, 2, 26, PAL.woodDark);
+    px(c, x, y - 26, 8, 2, PAL.woodDark);
+    const swing = Math.round(Math.sin(t * 2 + x) * 1);
+    const lx = x + 7 + swing;
+    if (cleared && nightAmt > 0.2) circle(c, lx, y - 18, 8, `rgba(253, 224, 71, ${0.18 + nightAmt * 0.22})`);
+    px(c, lx, y - 24, 1, 2, PAL.ink);
+    box(c, lx - 3, y - 22, 7, 8, cleared ? prop.color || "#ef4444" : "#6b7280", PAL.ink);
+    const glow = cleared ? "#fde68a" : "#9ca3af"; // unlit paper lantern until the zone is done
+    px(c, lx - 2, y - 20, 5, 1, glow);
+    px(c, lx - 2, y - 17, 5, 1, glow);
+  }
 }
 
 // =========================================================================
@@ -1321,10 +1416,10 @@ export function drawZoneAnimal(c, animal, t) {
   drawSprite(c, animal.id, frameIdx, ax, ay, { flipX });
 }
 
-export function drawQuestMarker(c, x, y, isOpen, isNear, t) {
-  const floatY = Math.round(Math.sin(t * 4.5) * 1.5);
+export function drawQuestMarker(c, x, y, isOpen, isNear, t, isLocked = false) {
+  const floatY = isLocked ? 0 : Math.round(Math.sin(t * 4.5) * 1.5); // locked "!" stays still and grey
   if (isOpen) {
-    box(c, x - 4, y - 33 + floatY, 9, 8, isNear ? "#fef08a" : "#faf6f0", PAL.ink);
+    box(c, x - 4, y - 33 + floatY, 9, 8, isLocked ? "#9ca3af" : isNear ? "#fef08a" : "#faf6f0", PAL.ink);
     px(c, x, y - 31 + floatY, 1, 3, PAL.ink);
     px(c, x, y - 27 + floatY, 1, 1, PAL.ink);
   } else {

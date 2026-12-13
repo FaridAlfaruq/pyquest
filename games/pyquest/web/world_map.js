@@ -64,6 +64,73 @@ export const NPC_META = {
     earCol: "#5c3b24",
     accent: "owl",
   },
+  // Guest NPCs per level theme (roadmap §3). Sprites live in sprites.js under the same id.
+  // greet/thanks are fallback dialogue when a quest has no dialogue_intro/dialogue_done (roadmap F1.4).
+  npc_beaver_builder: {
+    id: "npc_beaver_builder", name: "Beaver Builder", role: "Maker Fair", badge: "BEV",
+    greet: ["Hi Cobe! The Maker Fair needs robot pets.", "A class is a blueprint, like a cookie cutter. Let's build!"],
+    thanks: "Great build! Your blueprint works like a charm.",
+  },
+  npc_hamster_coder: {
+    id: "npc_hamster_coder", name: "Hamster Chef-Coder", role: "Snack Stalls", badge: "HAM",
+    greet: ["Welcome to the snack stalls!", "Python's math and random help us share snacks fairly."],
+    thanks: "Yum! Every snack box is perfect now.",
+  },
+  npc_parrot_designer: {
+    id: "npc_parrot_designer", name: "Parrot Designer", role: "Robot Pet Lab", badge: "PAR",
+    greet: ["Squawk! Every robot pet needs buttons and screens.", "Let's design them with objects!"],
+    thanks: "Beautiful design! The screen looks great.",
+  },
+  npc_turtle_judge: {
+    id: "npc_turtle_judge", name: "Turtle Judge", role: "Game Arena", badge: "TUR",
+    greet: ["I'm the fair judge. Slow and steady wins!", "Show me everything you learned."],
+    thanks: "Well done! You passed this round.",
+  },
+  npc_meerkat_detective: {
+    id: "npc_meerkat_detective", name: "Meerkat Detective", role: "Detective Club", badge: "MKT",
+    greet: ["Psst, Cobe! Bread keeps vanishing from the bakery.", "Let's teach a computer to spot clues!"],
+    thanks: "Nice detective work! One more clue found.",
+  },
+  npc_robo_hedgehog: {
+    id: "npc_robo_hedgehog", name: "Bit the Robo-Hedgehog", role: "Snack Mystery", badge: "BIT",
+    greet: ["Beep! I store camera pictures as grids of numbers.", "NumPy grids are my favorite snack!"],
+    thanks: "Beep boop! The picture is clear now.",
+  },
+  npc_bat_nightvision: {
+    id: "npc_bat_nightvision", name: "Bat Night-Vision", role: "Night Vision Lab", badge: "BAT",
+    greet: ["I see best at night. Edges help me spot shapes.", "Let's find faces in the dark!"],
+    thanks: "Wow, my night vision got sharper!",
+  },
+  npc_badger_guard: {
+    id: "npc_badger_guard", name: "Badger Guard", role: "Camera Watch", badge: "BDG",
+    greet: ["I guard the park camera all night.", "Help me detect who sneaks in!"],
+    thanks: "Good job! The camera caught it.",
+  },
+  npc_firefly_tracker: {
+    id: "npc_firefly_tracker", name: "Firefly Tracker", role: "Lantern Gate", badge: "FLY",
+    greet: ["Welcome to the Lantern Festival!", "I track moving lights. Let's follow them with code!"],
+    thanks: "Bright work! Every light has its own ID.",
+  },
+  npc_gecko_painter: {
+    id: "npc_gecko_painter", name: "Gecko Painter", role: "Paint Market", badge: "GEK",
+    greet: ["Let's paint in the air with our hands!", "The camera finds each finger for us."],
+    thanks: "Wow, what a colorful painting!",
+  },
+  npc_chameleon_maskmaker: {
+    id: "npc_chameleon_maskmaker", name: "Chameleon Mask-Maker", role: "AR Mask Workshop", badge: "CHM",
+    greet: ["I make funny face masks for the festival.", "Faces have dots, like a connect-the-dots map."],
+    thanks: "Ha! The mask fits perfectly.",
+  },
+  npc_dragon_ember: {
+    id: "npc_dragon_ember", name: "Ember the Dragon Kid", role: "Dragon Stage", badge: "EMB",
+    greet: ["Rawr! I want to breathe fire on stage.", "Open your mouth, and the filter does the rest!"],
+    thanks: "Rawr! Best fire show ever!",
+  },
+  npc_crow_kiko: {
+    id: "npc_crow_kiko", name: "Kiko the Crow", role: "Snack Collector", badge: "KIK",
+    greet: ["Caw! Okay, okay, I took the bread.", "It was for my baby birds. Sorry!"],
+    thanks: "Caw! Friends share snacks now.",
+  },
 };
 
 export const WORLD_NPCS = Object.values(NPC_META);
@@ -307,13 +374,149 @@ export const ZONE_SCENES = {
   },
 };
 
-export function getZoneScene(zone) {
-  return ZONE_SCENES[zone] || ZONE_SCENES[1];
+/*
+ * Per-level overlays on top of ZONE_SCENES (see docs/pyquest_interactive_roadmap.md §3).
+ * Arrays (npcs, solidRects, ...) are appended to the base zone; other keys replace it.
+ * Levels without an entry (1, 2) use the base village unchanged.
+ */
+// Guest spots sit on each zone's main path, away from residents (checked in tests/js/sprites.test.mjs).
+const GUEST_SPOT = { 1: { x: 276, y: 176 }, 2: { x: 292, y: 176 }, 3: { x: 300, y: 176 }, 4: { x: 300, y: 176 } };
+const guest = (zone, id) => [{ id, ...GUEST_SPOT[zone] }];
+
+// Theme prop slots on open grass (roadmap F1.5): one big booth + two small poles per zone.
+// (x, y) is the bottom-center anchor; each prop also adds a solid footprint so Cobe walks around it.
+const PROP_SLOTS = {
+  1: { big: { x: 370, y: 236 }, small: [{ x: 300, y: 156 }, { x: 150, y: 160 }] },
+  2: { big: { x: 215, y: 258 }, small: [{ x: 310, y: 150 }, { x: 450, y: 204 }] },
+  3: { big: { x: 100, y: 236 }, small: [{ x: 310, y: 150 }, { x: 390, y: 205 }] },
+  4: { big: { x: 400, y: 170 }, small: [{ x: 196, y: 140 }, { x: 300, y: 205 }] },
+};
+const SMALL_COLORS = ["#facc15", "#38bdf8"];
+
+function themeProps(zone, bigType, smallType) {
+  const slot = PROP_SLOTS[zone];
+  const props = [
+    { type: bigType, size: "big", ...slot.big },
+    ...slot.small.map((pt, i) => ({ type: smallType, size: "small", color: SMALL_COLORS[i], ...pt })),
+  ];
+  const solidRects = props.map((pr) =>
+    pr.size === "big" ? { x: pr.x - 15, y: pr.y - 12, w: 30, h: 12 } : { x: pr.x - 2, y: pr.y - 5, w: 6, h: 5 },
+  );
+  return { props, solidRects };
+}
+
+// chatter: small talk for residents who own no quests in that level (roadmap F1.4).
+export const LEVEL_THEMES = {
+  3: {
+    1: {
+      name: "Zone 1: Maker Fair Entrance", npcs: guest(1, "npc_beaver_builder"), ...themeProps(1, "maker_stall", "flag_pole"),
+      chatter: { npc_cat_scarf: ["Beaver Builder is making robot pets. Go say hi!"] },
+    },
+    2: {
+      name: "Zone 2: Snack & Craft Stalls", npcs: guest(2, "npc_hamster_coder"), ...themeProps(2, "maker_stall", "flag_pole"),
+      chatter: {
+        npc_bunny_ribbon: ["The craft stalls smell like cookies today!"],
+        npc_panda_chef: ["I'm baking treats for the fair.", "Hamster runs the snack math."],
+        npc_raccoon_clerk: ["The Co-op sells fair tickets. Count your coins carefully!"],
+      },
+    },
+    3: {
+      name: "Zone 3: Robot Pet Lab", npcs: guest(3, "npc_parrot_designer"), ...themeProps(3, "maker_stall", "flag_pole"),
+      chatter: { npc_fox_cap: ["Parrot borrowed my workshop to build robot screens."] },
+    },
+    4: {
+      name: "Zone 4: Game Arena Park", npcs: guest(4, "npc_turtle_judge"), ...themeProps(4, "maker_stall", "flag_pole"),
+      chatter: { npc_owl_ranger: ["The game arena is ready. Turtle Judge is waiting!"] },
+    },
+  },
+  4: {
+    1: {
+      name: "Zone 1: Detective Club HQ", npcs: guest(1, "npc_meerkat_detective"), ...themeProps(1, "clue_board", "cctv_pole"),
+      chatter: { npc_cat_scarf: ["Meerkat Detective is on the bread case. Please help out!"] },
+    },
+    2: {
+      name: "Zone 2: Bakery Snack Mystery", npcs: guest(2, "npc_robo_hedgehog"), ...themeProps(2, "clue_board", "cctv_pole"),
+      chatter: {
+        npc_bunny_ribbon: ["I saw crumbs near the garden this morning..."],
+        npc_panda_chef: ["My bread vanished again!", "Bit is checking the camera pictures."],
+        npc_raccoon_clerk: ["Hey, it wasn't me! I was asleep, I promise."],
+      },
+    },
+    3: {
+      name: "Zone 3: Night Vision Lab", npcs: guest(3, "npc_bat_nightvision"), ...themeProps(3, "clue_board", "cctv_pole"),
+      chatter: { npc_fox_cap: ["Bat set up night goggles in my workshop. So cool!"] },
+    },
+    4: {
+      name: "Zone 4: Camera Watch Park",
+      // Kiko only shows up once Zone 4 (the final exam) is cleared: the end of the snack mystery (roadmap F2.3).
+      npcs: [...guest(4, "npc_badger_guard"), { id: "npc_crow_kiko", x: 340, y: 176, whenZoneCleared: true }],
+      ...themeProps(4, "clue_board", "cctv_pole"),
+      chatter: {
+        npc_owl_ranger: ["Badger Guard watches the park camera.", "Something with wings flies by at night..."],
+        npc_crow_kiko: ["Caw! Sorry about the bread, Cobe.", "My chicks were hungry. Now the baker shares leftovers!"],
+      },
+    },
+  },
+  5: {
+    1: {
+      name: "Zone 1: Lantern Festival Gate", npcs: guest(1, "npc_firefly_tracker"), ...themeProps(1, "mask_booth", "lantern_post"),
+      chatter: { npc_cat_scarf: ["The lanterns look so pretty tonight. Firefly knows them all."] },
+    },
+    2: {
+      name: "Zone 2: Paint & Hands Market", npcs: guest(2, "npc_gecko_painter"), ...themeProps(2, "mask_booth", "lantern_post"),
+      chatter: {
+        npc_bunny_ribbon: ["Gecko Painter let me paint a carrot in the air!"],
+        npc_panda_chef: ["I'm selling festival dumplings. Try the market games too!"],
+        npc_raccoon_clerk: ["Want a mask? Chameleon makes the best ones in Zone 3."],
+      },
+    },
+    3: {
+      name: "Zone 3: AR Mask Workshop", npcs: guest(3, "npc_chameleon_maskmaker"), ...themeProps(3, "mask_booth", "lantern_post"),
+      chatter: { npc_fox_cap: ["Chameleon's masks use my camera. Teamwork!"] },
+    },
+    4: {
+      name: "Zone 4: Dragon Stage Park", npcs: guest(4, "npc_dragon_ember"), ...themeProps(4, "mask_booth", "lantern_post"),
+      chatter: { npc_owl_ranger: ["Ember's dragon show starts soon. Don't miss it!"] },
+    },
+  },
+};
+
+let activeLevel = 1;
+let clearedZones = new Set(); // zones whose quests are all done in the active level (roadmap F2.3, cosmetic only)
+
+export function setClearedZones(zones) {
+  clearedZones = new Set(zones);
+}
+
+export function isZoneCleared(zone) {
+  return clearedZones.has(zone);
+}
+const sceneCache = new Map();
+
+export function setActiveLevel(level) {
+  activeLevel = Number(level) || 1;
+}
+
+function mergeScene(base, overlay) {
+  const out = { ...base };
+  for (const [key, val] of Object.entries(overlay)) {
+    out[key] = Array.isArray(val) && Array.isArray(base[key]) ? [...base[key], ...val] : val;
+  }
+  return out;
+}
+
+export function getZoneScene(zone, level = activeLevel) {
+  const base = ZONE_SCENES[zone] || ZONE_SCENES[1];
+  const overlay = LEVEL_THEMES[level] && LEVEL_THEMES[level][base.zone];
+  if (!overlay) return base;
+  const key = `${level}:${base.zone}`;
+  if (!sceneCache.has(key)) sceneCache.set(key, mergeScene(base, overlay));
+  return sceneCache.get(key);
 }
 
 export function getResolvedZoneNpcs(zone, _activeQuestNpcId = null) {
   const scene = getZoneScene(zone);
-  return scene.npcs.map((entry) => {
+  return scene.npcs.filter((entry) => !entry.whenZoneCleared || clearedZones.has(zone)).map((entry) => {
     const meta = NPC_META[entry.id] || NPC_META.npc_cat_scarf;
     return { ...meta, x: entry.x, y: entry.y };
   });

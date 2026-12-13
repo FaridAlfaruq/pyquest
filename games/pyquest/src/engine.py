@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from games.pyquest.src.ai1_quests import AI1_HARD_QUESTS, AI1_NORMAL_QUESTS
+from games.pyquest.src.ai2_quests import AI2_HARD_QUESTS, AI2_NORMAL_QUESTS
 from games.pyquest.src.hard_quests import HARD_QUESTS
 from games.pyquest.src.hard_validator import validate_hard_submission
 from games.pyquest.src.level2_quests import LEVEL2_HARD_QUESTS, LEVEL2_NORMAL_QUESTS
@@ -19,13 +21,17 @@ class PyQuestEngine:
     """UI-independent game state and submission coordinator for PyQuest."""
 
     def __init__(self, progress: PlayerProgress | None = None, level: int = 1, mode: str = "normal") -> None:
-        self.level = level if level in (1, 2, 3) else 1
+        self.level = level if level in (1, 2, 3, 4, 5) else 1
         self.mode = "hard" if mode == "hard" else "normal"
         self.progress = progress if progress is not None else PlayerProgress(current_quest_id=self.default_quest_id())
         if self.progress.current_quest_id not in self._quest_map():
             self.progress.current_quest_id = self.default_quest_id()
 
     def default_quest_id(self) -> str:
+        if self.level == 5:
+            return "ai2h01" if self.mode == "hard" else "ai2n01"
+        if self.level == 4:
+            return "ai1h01" if self.mode == "hard" else "ai1n01"
         if self.level == 3:
             return "l3h01" if self.mode == "hard" else "l3n01"
         if self.level == 2:
@@ -33,6 +39,10 @@ class PyQuestEngine:
         return "h01" if self.mode == "hard" else "q01"
 
     def _quest_list(self) -> list[QuestDefinition]:
+        if self.level == 5:
+            return AI2_HARD_QUESTS if self.mode == "hard" else AI2_NORMAL_QUESTS
+        if self.level == 4:
+            return AI1_HARD_QUESTS if self.mode == "hard" else AI1_NORMAL_QUESTS
         if self.level == 3:
             return LEVEL3_HARD_QUESTS if self.mode == "hard" else LEVEL3_NORMAL_QUESTS
         if self.level == 2:
@@ -55,9 +65,19 @@ class PyQuestEngine:
                 return quest.id
         return None
 
+    def _locked_by_zone(self, zone: int) -> int | None:
+        """Return the earliest unfinished earlier zone blocking `zone`, or None (roadmap F2.1).
+
+        Only themed levels (Level 3, AI 1, AI 2) lock zones; Level 1/2 stay open.
+        """
+        if self.level < 3:
+            return None
+        unfinished = [q.zone for q in self._quest_list() if q.zone < zone and q.id not in self.progress.completed_quests]
+        return min(unfinished) if unfinished else None
+
     def set_level_mode(self, level: int, mode: str, saved_data: dict[str, Any] | None = None) -> None:
-        """Switch between Level 1/2/3 and normal/hard quest packs with isolated progress."""
-        self.level = level if level in (1, 2, 3) else 1
+        """Switch between Level 1-3 / AI 1-2 and normal/hard quest packs with isolated progress."""
+        self.level = level if level in (1, 2, 3, 4, 5) else 1
         self.mode = "hard" if mode == "hard" else "normal"
         self.load_progress(saved_data)
 
@@ -77,6 +97,8 @@ class PyQuestEngine:
                 "topic": q.topic,
                 "xp_reward": q.xp_reward,
                 "completed": q.id in self.progress.completed_quests,
+                "locked_by_zone": self._locked_by_zone(q.zone),
+                "dialogue_intro": list(q.dialogue_intro),  # NPC talk picks its target from this list
             }
             for q in self._quest_list()
         ]
@@ -90,7 +112,24 @@ class PyQuestEngine:
     def submit(self, quest_id: str, code: str) -> dict[str, Any]:
         """Validate submission, update XP once per quest, and emit animation events."""
         quest = self._get_quest_def(quest_id)
-        if self.level == 3:
+        blocking_zone = self._locked_by_zone(quest.zone)
+        if blocking_zone is not None:
+            # Enforced here, not only in the UI: locked quests never run code or grant XP.
+            result = ValidationResult(
+                passed=False,
+                quest_id=quest.id,
+                feedback=f"This zone is locked. Finish all Zone {blocking_zone} quests first!",
+                error_type="ZoneLocked",
+            )
+        elif self.level == 5:
+            from games.pyquest.src.ai2_validator import validate_ai2_submission
+
+            result = validate_ai2_submission(self.mode, quest_id, code)
+        elif self.level == 4:
+            from games.pyquest.src.ai1_validator import validate_ai1_submission
+
+            result = validate_ai1_submission(self.mode, quest_id, code)
+        elif self.level == 3:
             result = validate_level3_submission(self.mode, quest_id, code)
         elif self.level == 2:
             result = validate_level2_submission(self.mode, quest_id, code)
@@ -166,6 +205,10 @@ class PyQuestEngine:
             "scene_props": list(quest.scene_props),
             "hud_icons": list(quest.hud_icons),
             "expected_output": quest.expected_output,
+            "dialogue_intro": list(quest.dialogue_intro),
+            "dialogue_done": quest.dialogue_done,
+            "dialogue_finale": list(quest.dialogue_finale),
+            "locked_by_zone": self._locked_by_zone(quest.zone),
             "completed": quest.id in self.progress.completed_quests,
             "world_state": dict(self.progress.world_state),
             "progress": self.progress.to_dict(),

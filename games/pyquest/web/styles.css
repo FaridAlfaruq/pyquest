@@ -118,7 +118,6 @@ body {
 
 button:not(:disabled),
 label[for],
-.upload-label,
 input[type="checkbox"] {
   cursor: pointer;
 }
@@ -261,13 +260,6 @@ button:disabled {
 :is(.top-btn, .btn-tool, .btn-run, .btn-danger):active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: inset 1px 1px 0 var(--outline);
-}
-
-.upload-label {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
 /* Full-Width Widescreen 16:9 Stage inside Carved Timber Frame */
@@ -426,6 +418,66 @@ button:disabled {
 .npc-prompt:hover {
   background: var(--amber);
   color: var(--amber-ink);
+}
+
+/* NPC dialogue box (roadmap F1.4): same framed look as .npc-prompt, fixed dark colors in both themes */
+.npc-dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: min(92%, 560px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #28201e;
+  border: 2px solid #120d11;
+  box-shadow:
+    inset 2px 2px 0 #fde68a,
+    inset -2px -2px 0 #92400e,
+    3px 3px 0 rgba(10, 8, 12, 0.72);
+  color: #f5efe3;
+}
+
+.npc-dialogue-portrait {
+  width: 48px;
+  height: 48px;
+}
+
+.npc-dialogue-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.npc-dialogue-body .speaker-name {
+  color: #f59e0b;
+}
+
+.npc-dialogue-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.task-clear-bar > button {
+  flex-shrink: 0; /* keep buttons on one line; the NPC reaction text wraps instead */
+}
+
+.npc-reaction {
+  flex: 1;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  align-self: center;
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 /* 2-Column 16-bit Pixel RPG Coding Popup */
@@ -816,6 +868,37 @@ button:disabled {
   color: #fecaca;
 }
 
+.cam-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cam-bar.hidden {
+  display: none;
+}
+
+.cam-btn {
+  padding: 4px 10px;
+  font-size: 0.65rem;
+}
+
+.cam-btn.is-live {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 1px 1px 0 var(--accent-hi), inset -1px -2px 0 var(--accent-lo);
+}
+
+.cam-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .task-stage-wrap {
   position: relative;
   width: 100%;
@@ -1053,6 +1136,11 @@ dialog::backdrop {
   background: var(--amber);
   color: var(--amber-ink);
   box-shadow: inset 1px 1px 0 var(--amber-hi), inset -1px -2px 0 var(--amber-lo);
+}
+
+.quest-item-btn.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .quest-item-btn.done {

@@ -1,10 +1,11 @@
 /* Main UI controller: 16:9 Natural Village, High-DPI HUD, 2-Column Coding + Live Task Stage Popup, Pyodide sync. */
 
-import { PyQuestRenderer } from "./renderer.js?v=12";
-import { TaskStageVisualizer } from "./task_stage.js?v=12";
-import { NPC_META, VIEW_H, VIEW_W } from "./world_map.js?v=12";
-import { drawSprite } from "./sprites.js?v=12";
-import { sfx } from "./sfx.js?v=12";
+import { PyQuestRenderer } from "./renderer.js?v=23";
+import { TaskStageVisualizer } from "./task_stage.js?v=23";
+import { LEVEL_THEMES, NPC_META, VIEW_H, VIEW_W, getZoneScene, setActiveLevel, setClearedZones } from "./world_map.js?v=23";
+import { drawSprite } from "./sprites.js?v=23";
+import { sfx } from "./sfx.js?v=23";
+import { LiveCamController } from "./live_cam.js?v=23";
 
 const STORAGE_KEYS = {
   "1:normal": "pyquest_level1_progress_v1",
@@ -13,13 +14,16 @@ const STORAGE_KEYS = {
   "2:hard": "pyquest_level2_hard_progress_v1",
   "3:normal": "pyquest_level3_normal_progress_v1",
   "3:hard": "pyquest_level3_hard_progress_v1",
+  "4:normal": "pyquest_ai1_normal_progress_v1",
+  "4:hard": "pyquest_ai1_hard_progress_v1",
+  "5:normal": "pyquest_ai2_normal_progress_v1",
+  "5:hard": "pyquest_ai2_hard_progress_v1",
 };
 const LEVEL_KEY = "pyquest_level_v1";
 const MODE_KEY = "pyquest_mode_v1";
 const THEME_KEY = "pyquest_theme_v1";
 const AUTONEXT_KEY = "pyquest_autonext_v1";
 const TIME_MODE_KEY = "pyquest_time_mode_v1";
-const CHAR_STYLE_KEY = "pyquest_char_style_v1";
 const HINT_SECONDS = 5;
 
 const PYTHON_KEYWORDS = new Set([
@@ -43,6 +47,12 @@ const els = {
   npcSpeakerLabel: document.getElementById("npc-speaker-label"),
   npcQuestTabs: document.getElementById("npc-quest-tabs"),
   npcPrompt: document.getElementById("npc-prompt"),
+  npcDialogue: document.getElementById("npc-dialogue"),
+  npcDialoguePortrait: document.getElementById("npc-dialogue-portrait"),
+  npcDialogueName: document.getElementById("npc-dialogue-name"),
+  npcDialogueText: document.getElementById("npc-dialogue-text"),
+  npcDialogueNext: document.getElementById("npc-dialogue-next"),
+  npcReaction: document.getElementById("npc-reaction"),
   hudZonePill: document.getElementById("hud-zone-pill"),
   hudCoinsPill: document.getElementById("hud-coins-pill"),
   hudCoinsVal: document.getElementById("hud-coins-val"),
@@ -57,14 +67,17 @@ const els = {
   btnMobileTalk: document.getElementById("btn-mobile-talk"),
   btnMobileExpr: document.getElementById("btn-mobile-expr"),
   timeBtns: [...document.querySelectorAll(".time-btn")],
-  charBtns: [...document.querySelectorAll(".char-btn")],
   zoneTpBtns: [...document.querySelectorAll(".zone-tp-btn")],
-  spriteUploadInput: document.getElementById("sprite-upload-input"),
   toggleSfx: document.getElementById("toggle-sfx"),
   brandSub: document.getElementById("brand-sub"),
   btnLevel1: document.getElementById("btn-level-1"),
   btnLevel2: document.getElementById("btn-level-2"),
   btnLevel3: document.getElementById("btn-level-3"),
+  btnLevel4: document.getElementById("btn-level-4"),
+  btnLevel5: document.getElementById("btn-level-5"),
+  camBar: document.getElementById("cam-bar"),
+  btnLiveCam: document.getElementById("btn-live-cam"),
+  camStatus: document.getElementById("cam-status"),
   btnQuestMap: document.getElementById("btn-quest-map"),
   mapXpSummary: document.getElementById("map-xp-summary"),
   btnSettings: document.getElementById("btn-settings"),
@@ -112,12 +125,15 @@ let currentQuest = null;
 let currentLevel = 1;
 let currentMode = "normal";
 let workerReady = false;
+let switchingFrom = null; // { level, mode } while a level/mode switch is in flight
 let pendingNextQuestId = null;
 let autoNextTimer = null;
 let thinkingTimer = null;
 let hintTimerId = null;
 let currentErrorLine = null;
 let activeNpc = null;
+let dialogue = null; // open NPC dialogue: { lines, idx, onDone } (roadmap F1.4)
+let pendingFinale = null; // level closing cutscene, shown when the coding drawer closes (roadmap F2.2)
 let lastPortalZone = null;
 let totalXp = 0;
 const keysPressed = new Set();
@@ -174,7 +190,7 @@ function syncStageOverlay(snapshot) {
 
   renderPortalPills(snapshot.zone, snapshot.portals || []);
 
-  if (activeNpc && !isModalOpen()) {
+  if (activeNpc && !isModalOpen() && !dialogue) {
     els.npcPrompt.textContent = `[E] Talk to ${activeNpc.name}`;
     els.npcPrompt.classList.remove("hidden");
   } else {
@@ -192,7 +208,30 @@ function syncStageOverlay(snapshot) {
 }
 
 const renderer = new PyQuestRenderer(els.canvas, syncStageOverlay);
-const worker = new Worker("./pyodide_worker.js?v=12");
+const worker = new Worker("./pyodide_worker.js?v=23");
+const liveCam = new LiveCamController(els.taskCanvas, (isLive, statusText) => {
+  if (els.btnLiveCam) {
+    els.btnLiveCam.textContent = isLive ? "Live Cam: On" : "Live Cam: Off";
+    els.btnLiveCam.classList.toggle("is-live", isLive);
+    els.btnLiveCam.setAttribute("aria-pressed", String(isLive));
+  }
+  if (els.camStatus) {
+    els.camStatus.textContent = statusText || (isLive ? "Live" : "Simulator");
+  }
+  taskStage.setCamPaused(isLive);
+});
+
+function syncLiveCamBar() {
+  const camMode = taskStage.getCameraMode();
+  if (!els.camBar) return;
+  if (!camMode) {
+    liveCam.stop();
+    els.camBar.classList.add("hidden");
+    return;
+  }
+  els.camBar.classList.remove("hidden");
+  liveCam.setMode(camMode);
+}
 
 function setCodingDrawerOpen(open) {
   els.questModal.classList.toggle("hidden", !open);
@@ -201,15 +240,22 @@ function setCodingDrawerOpen(open) {
     keysPressed.clear();
     renderer.setMovementInput(0, 0);
     if (currentQuest) taskStage.setQuest(currentQuest);
+    syncLiveCamBar();
     sfx.playTalk();
   } else {
+    liveCam.stop();
     taskStage.stop();
+    if (pendingFinale) {
+      const finale = pendingFinale;
+      pendingFinale = null;
+      showDialogue(finale.npc, finale.lines, null, "Hooray!");
+    }
   }
 }
 
-function renderNpcPortrait(npcId) {
-  if (!els.npcPortrait) return;
-  const pctx = els.npcPortrait.getContext("2d");
+function renderNpcPortrait(npcId, canvas = els.npcPortrait) {
+  if (!canvas) return;
+  const pctx = canvas.getContext("2d");
   if (!pctx) return;
   pctx.imageSmoothingEnabled = false;
   pctx.fillStyle = "#1c1615";
@@ -244,11 +290,73 @@ function renderNpcQuestTabs(npcId) {
   });
 }
 
+/* NPC dialogue box (roadmap F1.4). Lines come from the quest (dialogue_intro), else NPC_META greet;
+   residents without quests use the level theme's chatter. */
+const seenIntros = new Set(); // intro shown once per quest (or once per guest greeting) each session
+
+function showDialogue(npc, lines, onDone = null, endLabel = "Bye!") {
+  dialogue = { lines, idx: 0, onDone, endLabel };
+  keysPressed.clear();
+  renderer.setMovementInput(0, 0);
+  els.npcDialogueName.textContent = npc.name;
+  renderNpcPortrait(npc.id, els.npcDialoguePortrait);
+  renderDialogueLine();
+  els.npcDialogue.classList.remove("hidden");
+  els.npcPrompt.classList.add("hidden");
+  els.npcDialogueNext.focus();
+  sfx.playTalk();
+}
+
+function renderDialogueLine() {
+  const last = dialogue.idx >= dialogue.lines.length - 1;
+  els.npcDialogueText.textContent = dialogue.lines[dialogue.idx];
+  els.npcDialogueNext.textContent = !last ? "Next" : dialogue.onDone ? "Let's code!" : dialogue.endLabel;
+}
+
+function closeDialogue() {
+  dialogue = null;
+  els.npcDialogue.classList.add("hidden");
+}
+
+function advanceDialogue() {
+  if (!dialogue) return;
+  dialogue.idx += 1;
+  if (dialogue.idx < dialogue.lines.length) {
+    renderDialogueLine();
+    return;
+  }
+  const done = dialogue.onDone;
+  closeDialogue();
+  if (done) done();
+}
+
 function openNpcDrawer(npc) {
   if (!npc) return;
   const owned = allQuests.filter((q) => q.npc_id === npc.id);
   const target = owned.find((q) => !q.completed) || owned[0] || null;
-  if (!target) return;
+  if (!target) {
+    const chatter = (getZoneScene(renderer.currentZone).chatter || {})[npc.id];
+    if (chatter) showDialogue(npc, chatter);
+    return;
+  }
+  if (target.locked_by_zone) {
+    const z = target.locked_by_zone;
+    showDialogue(npc, [`Hi Cobe! My quests open after Zone ${z}.`, `Finish all Zone ${z} quests first, then come back!`]);
+    return;
+  }
+  const questIntro = target.dialogue_intro || [];
+  const intro = questIntro.length ? questIntro : (NPC_META[npc.id] && NPC_META[npc.id].greet) || [];
+  const seenKey = questIntro.length ? `quest:${currentLevel}:${currentMode}:${target.id}` : `npc:${currentLevel}:${npc.id}`;
+  if (intro.length && !seenIntros.has(seenKey)) {
+    seenIntros.add(seenKey);
+    seenIntros.add(`npc:${currentLevel}:${npc.id}`); // a story intro replaces the NPC's generic greeting
+    showDialogue(npc, intro, () => openQuestDrawer(npc, target));
+    return;
+  }
+  openQuestDrawer(npc, target);
+}
+
+function openQuestDrawer(npc, target) {
   if ((!currentQuest || target.id !== currentQuest.id) && workerReady) {
     worker.postMessage({ type: "get_quest", questId: target.id, openDrawer: true });
   } else {
@@ -388,7 +496,7 @@ function renderEditorOverlay(errorLine = currentErrorLine) {
 function loadSavedLevel() {
   try {
     const raw = Number(localStorage.getItem(LEVEL_KEY));
-    return [1, 2, 3].includes(raw) ? raw : 1;
+    return [1, 2, 3, 4, 5].includes(raw) ? raw : 1;
   } catch (_err) {
     return 1;
   }
@@ -410,14 +518,27 @@ function storageKey(level = currentLevel, mode = currentMode) {
   return STORAGE_KEYS[`${level}:${mode}`] || STORAGE_KEYS["1:normal"];
 }
 
+function levelLabel(lvl) {
+  if (lvl === 4) return "AI 1";
+  if (lvl === 5) return "AI 2";
+  return `Level ${lvl}`;
+}
+
 function applyModeUi(level, mode) {
-  currentLevel = [1, 2, 3].includes(level) ? level : 1;
+  currentLevel = [1, 2, 3, 4, 5].includes(level) ? level : 1;
   currentMode = mode === "hard" ? "hard" : "normal";
+  setActiveLevel(currentLevel);
+  for (const btn of els.zoneTpBtns) {
+    btn.dataset.baseLabel ??= btn.textContent;
+    btn.textContent = LEVEL_THEMES[currentLevel] ? getZoneScene(Number(btn.dataset.zone)).name : btn.dataset.baseLabel;
+  }
   const isHard = currentMode === "hard";
-  document.title = `PyQuest - Level ${currentLevel}`;
+  const lbl = levelLabel(currentLevel);
+  document.title = `PyQuest - ${lbl}`;
   els.brandSub.textContent = isHard ? "Hard" : "Normal";
-  els.questMapTitle.textContent = `Level ${currentLevel} (${isHard ? "Hard" : "Normal"})`;
-  for (const [lvl, btn] of [[1, els.btnLevel1], [2, els.btnLevel2], [3, els.btnLevel3]]) {
+  els.questMapTitle.textContent = `${lbl} (${isHard ? "Hard" : "Normal"})`;
+  for (const [lvl, btn] of [[1, els.btnLevel1], [2, els.btnLevel2], [3, els.btnLevel3], [4, els.btnLevel4], [5, els.btnLevel5]]) {
+    if (!btn) continue;
     const active = currentLevel === lvl;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", String(active));
@@ -460,31 +581,17 @@ function applyTimeMode(timeMode) {
   try { localStorage.setItem(TIME_MODE_KEY, normalized); } catch (_err) {}
 }
 
-function applyCharStyle(style) {
-  const normalized = ["code", "cobe_asset", "all_assets"].includes(style) ? style : "code";
-  renderer.setCharacterStyle(normalized);
-  for (const btn of els.charBtns) {
-    const active = btn.dataset.charStyle === normalized;
-    btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  }
-  try { localStorage.setItem(CHAR_STYLE_KEY, normalized); } catch (_err) {}
-}
-
 function initPreferences() {
   let savedTheme = "forest";
   let savedAutoNext = false;
   let savedTime = "pagi";
-  let savedCharStyle = "code";
   try {
     savedTheme = localStorage.getItem(THEME_KEY) === "light" ? "light" : "forest";
     savedAutoNext = localStorage.getItem(AUTONEXT_KEY) === "true";
     savedTime = localStorage.getItem(TIME_MODE_KEY) || "pagi";
-    savedCharStyle = localStorage.getItem(CHAR_STYLE_KEY) || "code";
   } catch (_err) {}
   applyTheme(savedTheme);
   applyTimeMode(savedTime);
-  applyCharStyle(savedCharStyle);
   applyModeUi(loadSavedLevel(), loadSavedMode());
   els.toggleAutoNext.checked = savedAutoNext;
   els.toggleSfx.checked = !sfx.isMuted();
@@ -513,19 +620,14 @@ function renderQuestMap(quests, activeId) {
   els.btnQuestMap.textContent = "Quests";
   els.mapXpSummary.textContent = `${totalXp} XP`;
 
-  const zoneTitles = {
-    1: "Zone 1: School Courtyard",
-    2: "Zone 2: Bakery & Eco-Farm",
-    3: "Zone 3: Robotics Workshop",
-    4: "Zone 4: Eco-Pond Park",
-  };
+  setClearedZones([...byZone].filter(([, items]) => items.length && items.every((q) => q.completed)).map(([z]) => z));
 
   els.questMapGrid.innerHTML = "";
   for (const [zone, items] of byZone.entries()) {
     const group = document.createElement("section");
     group.className = "zone-group";
     const heading = document.createElement("h2");
-    heading.textContent = zoneTitles[zone] || `Zone ${zone}`;
+    heading.textContent = getZoneScene(zone).name;
     group.appendChild(heading);
 
     for (const q of items) {
@@ -534,10 +636,16 @@ function renderQuestMap(quests, activeId) {
       btn.className = "quest-item-btn";
       if (q.id === activeId) btn.classList.add("active");
       if (q.completed) btn.classList.add("done");
+      const locked = !q.completed && q.locked_by_zone;
+      if (locked) {
+        btn.classList.add("locked");
+        btn.disabled = true;
+        btn.title = `Finish all Zone ${q.locked_by_zone} quests first`;
+      }
       const titleSpan = document.createElement("span");
       titleSpan.textContent = q.title;
       const badgeSpan = document.createElement("span");
-      badgeSpan.textContent = q.completed ? "Done" : `+${q.xp_reward}`;
+      badgeSpan.textContent = q.completed ? "Done" : locked ? `Zone ${q.locked_by_zone} first` : `+${q.xp_reward}`;
       btn.append(titleSpan, badgeSpan);
       btn.addEventListener("click", () => {
         els.questMapDialog.close();
@@ -579,12 +687,16 @@ async function applyQuestView(quest, { teleport = false, openDrawer = false } = 
   setConsole("", "Python output will appear here.");
   renderNpcQuestTabs(quest.npc_id);
   await renderer.setQuest(quest, { teleport });
-  if (isModalOpen()) taskStage.setQuest(quest);
+  if (isModalOpen()) {
+    taskStage.setQuest(quest);
+    syncLiveCamBar();
+  }
   if (openDrawer) setCodingDrawerOpen(true);
 }
 
 function runStudentCode() {
   if (!workerReady || !currentQuest) return;
+  liveCam.stop();
   cancelAutoNext();
   hideHint();
   renderEditorOverlay(null);
@@ -612,6 +724,15 @@ function updateMoveFromKeys() {
 }
 
 window.addEventListener("keydown", (ev) => {
+  if (dialogue) {
+    if (ev.code === "KeyE" || ev.code === "Space" || ev.code === "Enter") {
+      ev.preventDefault(); // also stops the focused Next button from clicking a second time
+      advanceDialogue();
+    } else if (ev.key === "Escape") {
+      closeDialogue();
+    }
+    return;
+  }
   if (ev.key === "Escape" && isModalOpen()) {
     setCodingDrawerOpen(false);
     return;
@@ -659,6 +780,10 @@ for (const btn of els.touchDpad.querySelectorAll(".dpad-btn")) {
 
 els.canvas.addEventListener("click", (ev) => {
   if (isModalOpen()) return;
+  if (dialogue) {
+    advanceDialogue();
+    return;
+  }
   const pt = renderer.screenToWorld(ev.clientX, ev.clientY);
   const npc = renderer.findNpcAtWorld(pt.x, pt.y);
   if (npc) {
@@ -670,13 +795,16 @@ els.canvas.addEventListener("click", (ev) => {
   }
 });
 
+els.npcDialogueNext.addEventListener("click", advanceDialogue);
+
 els.npcPrompt.addEventListener("click", () => {
   if (activeNpc) openNpcDrawer(activeNpc);
 });
 
 if (els.btnMobileTalk) {
   els.btnMobileTalk.addEventListener("click", () => {
-    if (isModalOpen()) setCodingDrawerOpen(false);
+    if (dialogue) advanceDialogue();
+    else if (isModalOpen()) setCodingDrawerOpen(false);
     else if (activeNpc) openNpcDrawer(activeNpc);
     else if (currentQuest) {
       renderNpcQuestTabs(currentQuest.npc_id);
@@ -692,7 +820,6 @@ if (els.btnMobileExpr) {
 }
 
 for (const btn of els.timeBtns) btn.addEventListener("click", () => applyTimeMode(btn.dataset.time));
-for (const btn of els.charBtns) btn.addEventListener("click", () => applyCharStyle(btn.dataset.charStyle));
 
 for (const btn of els.zoneTpBtns) {
   btn.addEventListener("click", () => {
@@ -702,7 +829,6 @@ for (const btn of els.zoneTpBtns) {
   });
 }
 
-els.spriteUploadInput.addEventListener("change", (ev) => renderer.loadCustomSprites(ev.target.files));
 els.toggleSfx.addEventListener("change", () => sfx.setMuted(!els.toggleSfx.checked));
 els.btnCloseDrawer.addEventListener("click", () => setCodingDrawerOpen(false));
 
@@ -765,12 +891,21 @@ els.btnNextQuest.addEventListener("click", () => {
 });
 
 function switchLevelMode(nextLevel, nextMode) {
-  const lvl = [1, 2, 3].includes(nextLevel) ? nextLevel : 1;
+  const lvl = [1, 2, 3, 4, 5].includes(nextLevel) ? nextLevel : 1;
   const md = nextMode === "hard" ? "hard" : "normal";
   if ((lvl === currentLevel && md === currentMode) || !workerReady) {
     if (els.settingsDialog.open) els.settingsDialog.close();
     return;
   }
+  liveCam.stop();
+  switchingFrom = { level: currentLevel, mode: currentMode };
+  closeDialogue();
+  pendingFinale = null;
+  setClearedZones([]); // the new level's quest list will set its own cleared zones
+  // Block quest clicks and Run until the worker confirms the new level, so old-level results never save under the new level's key.
+  workerReady = false;
+  els.btnRun.disabled = true;
+  els.questMapGrid.textContent = "Loading quests...";
   applyModeUi(lvl, md);
   saveLevel(lvl);
   saveMode(md);
@@ -786,6 +921,13 @@ function switchLevelMode(nextLevel, nextMode) {
 els.btnLevel1.addEventListener("click", () => switchLevelMode(1, currentMode));
 els.btnLevel2.addEventListener("click", () => switchLevelMode(2, currentMode));
 els.btnLevel3.addEventListener("click", () => switchLevelMode(3, currentMode));
+if (els.btnLevel4) els.btnLevel4.addEventListener("click", () => switchLevelMode(4, currentMode));
+if (els.btnLevel5) els.btnLevel5.addEventListener("click", () => switchLevelMode(5, currentMode));
+if (els.btnLiveCam) {
+  els.btnLiveCam.addEventListener("click", () => {
+    liveCam.toggle(taskStage.getCameraMode());
+  });
+}
 els.btnModeNormal.addEventListener("click", () => switchLevelMode(currentLevel, "normal"));
 els.btnModeHard.addEventListener("click", () => switchLevelMode(currentLevel, "hard"));
 
@@ -832,8 +974,14 @@ worker.postMessage = (payload) => {
 
 worker.onmessage = async (event) => {
   const msg = event.data || {};
+  if (msg.type === "status") {
+    els.bootOverlay.classList.remove("hidden");
+    els.bootStatus.textContent = msg.message || "Loading...";
+    return;
+  }
   if (msg.type === "ready" || msg.type === "reset_done" || msg.type === "mode_changed") {
     workerReady = true;
+    switchingFrom = null;
     els.bootOverlay.classList.add("hidden");
     els.btnRun.disabled = false;
     if (msg.level || msg.mode) applyModeUi(msg.level || currentLevel, msg.mode || currentMode);
@@ -848,6 +996,7 @@ worker.onmessage = async (event) => {
   }
 
   if (msg.type === "quest") {
+    if (switchingFrom) return; // stale reply from the previous level
     renderQuestMap(msg.quests, msg.quest.id);
     const nav = pendingQuestNav;
     pendingQuestNav = { teleport: false, openDrawer: false };
@@ -856,6 +1005,11 @@ worker.onmessage = async (event) => {
   }
 
   if (msg.type === "result") {
+    if (switchingFrom) {
+      // Run was sent before the switch: keep the earned progress, but under the level it belongs to.
+      saveProgress(msg.progress, switchingFrom.level, switchingFrom.mode);
+      return;
+    }
     els.btnRun.disabled = false;
     totalXp = msg.total_xp;
     renderer.setXp(msg.total_xp);
@@ -868,6 +1022,12 @@ worker.onmessage = async (event) => {
       setConsole("success", outStr || msg.feedback);
       els.questStatusBadge.textContent = "Done";
       els.questStatusBadge.className = "status-tag done";
+      const meta = NPC_META[currentQuest.npc_id];
+      const reaction = currentQuest.dialogue_done || (meta && meta.thanks) || "";
+      els.npcReaction.textContent = reaction && meta ? `${meta.name}: "${reaction}"` : "";
+      els.npcReaction.classList.toggle("hidden", !els.npcReaction.textContent);
+      const finaleLines = currentQuest.dialogue_finale || [];
+      if (msg.first_clear && finaleLines.length && meta) pendingFinale = { npc: meta, lines: finaleLines };
       pendingNextQuestId = msg.next_quest_id || null;
       els.btnNextQuest.textContent = pendingNextQuestId ? "Next Quest" : "Replay from Start";
 
@@ -893,6 +1053,15 @@ worker.onmessage = async (event) => {
   }
 
   if (msg.type === "error") {
+    if (switchingFrom) {
+      // Level switch failed before the engine changed level: restore the old level so UI and saves match the engine.
+      applyModeUi(switchingFrom.level, switchingFrom.mode);
+      saveLevel(switchingFrom.level);
+      saveMode(switchingFrom.mode);
+      renderQuestMap(allQuests, currentQuest && currentQuest.id);
+      switchingFrom = null;
+      workerReady = true;
+    }
     els.btnRun.disabled = false;
     els.bootStatus.textContent = `Python error: ${msg.message}`;
     setConsole("error", msg.message);

@@ -10,7 +10,7 @@ import {
   getZoneScene,
   isPointBlockedInZone,
   isPointOnPathInZone,
-} from "./world_map.js?v=12";
+} from "./world_map.js?v=23";
 import {
   PAL,
   buildZoneTerrain,
@@ -24,44 +24,9 @@ import {
   getZoneYEntities,
   hash2,
   px,
-} from "./pixel_art.js?v=12";
-import { sfx } from "./sfx.js?v=12";
-import { drawSprite } from "./sprites.js?v=12";
-
-function processUploadedSheet(img) {
-  const off = document.createElement("canvas");
-  off.width = img.width;
-  off.height = img.height;
-  const octx = off.getContext("2d");
-  octx.drawImage(img, 0, 0);
-  try {
-    const imgData = octx.getImageData(0, 0, off.width, off.height);
-    const d = imgData.data;
-    for (let i = 0; i < d.length; i += 4) {
-      if (d[i] > 242 && d[i + 1] > 242 && d[i + 2] > 242) {
-        d[i + 3] = 0;
-      }
-    }
-    octx.putImageData(imgData, 0, 0);
-  } catch (_err) {
-    // Ignore cross-origin canvas read errors.
-  }
-  return off;
-}
-
-function drawSheetFrame(c, sheet, cols, rows, col, row, dx, dy, dw, dh, flipX = false) {
-  const fw = sheet.width / cols;
-  const fh = sheet.height / rows;
-  c.save();
-  if (flipX) {
-    c.translate(Math.round(dx + dw), Math.round(dy));
-    c.scale(-1, 1);
-    c.drawImage(sheet, col * fw, row * fh, fw, fh, 0, 0, dw, dh);
-  } else {
-    c.drawImage(sheet, col * fw, row * fh, fw, fh, Math.round(dx), Math.round(dy), dw, dh);
-  }
-  c.restore();
-}
+} from "./pixel_art.js?v=23";
+import { sfx } from "./sfx.js?v=23";
+import { drawSprite } from "./sprites.js?v=23";
 
 export class PyQuestRenderer {
   constructor(canvas, onStateChange) {
@@ -73,10 +38,8 @@ export class PyQuestRenderer {
 
     this.assets = new Map();
     this.images = new Map();
-    this.customSprites = {};
     this.quest = null;
     this.allQuests = [];
-    this.characterStyle = "code"; // 'code' | 'cobe_asset' | 'all_assets'
     this.timeMode = "pagi"; // 'pagi' | 'senja' | 'malam' | 'auto'
     this.currentDusk = 0;
     this.currentNight = 0;
@@ -168,7 +131,7 @@ export class PyQuestRenderer {
 
   async loadManifest() {
     try {
-      const resp = await fetch("./assets/processed/manifest.json?v=12", {
+      const resp = await fetch("./assets/processed/manifest.json?v=23", {
         cache: "no-store",
       });
       if (!resp.ok) return;
@@ -200,40 +163,6 @@ export class PyQuestRenderer {
     });
     if (img) this.images.set(assetId, img);
     return img;
-  }
-
-  async preloadCharacterAssets() {
-    const ids = ["cobe_sheet", "cobe_expressions_sheet", ...WORLD_NPCS.map((n) => n.id)];
-    await Promise.all([...new Set(ids)].map((id) => this._loadImage(id)));
-  }
-
-  loadCustomSprites(fileList) {
-    Array.from(fileList || []).forEach((f) => {
-      const name = f.name.toLowerCase();
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const processed = processUploadedSheet(img);
-          if (name.includes("expression")) this.customSprites.cobe_expressions_sheet = processed;
-          else if (name.includes("cobe")) this.customSprites.cobe_sheet = processed;
-          else if (name.includes("bunny")) this.customSprites.npc_bunny_ribbon = processed;
-          else if (name.includes("cat")) this.customSprites.npc_cat_scarf = processed;
-          else if (name.includes("panda")) this.customSprites.npc_panda_chef = processed;
-          else if (name.includes("raccoon")) this.customSprites.npc_raccoon_clerk = processed;
-          else if (name.includes("fox")) this.customSprites.npc_fox_cap = processed;
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(f);
-    });
-  }
-
-  setCharacterStyle(style) {
-    this.characterStyle = ["code", "cobe_asset", "all_assets"].includes(style) ? style : "code";
-    if (this.characterStyle !== "code") {
-      this.preloadCharacterAssets();
-    }
   }
 
   setTimeMode(mode) {
@@ -317,9 +246,6 @@ export class PyQuestRenderer {
       }
     }
 
-    if (this.characterStyle !== "code") {
-      await this.preloadCharacterAssets();
-    }
     this._emitState();
     this._startLoop();
   }
@@ -844,6 +770,11 @@ export class PyQuestRenderer {
     return owned.some((q) => !q.completed);
   }
 
+  _npcIsLocked(npcId) {
+    const next = this.allQuests.find((q) => q.npc_id === npcId && !q.completed);
+    return Boolean(next && next.locked_by_zone);
+  }
+
   render(ts = 0) {
     const ctx = this.ctx;
     const t = ts / 1000;
@@ -900,9 +831,7 @@ export class PyQuestRenderer {
     for (const npc of npcs) {
       const isNear = this.state.nearestNpc && this.state.nearestNpc.id === npc.id;
       const isOpen = this._npcHasOpenQuests(npc.id);
-      const customSheet = this.customSprites[npc.id];
-      const sheet = customSheet || (this.characterStyle === "all_assets" ? this.images.get(npc.id) : null);
-      const col = this.state.npcCols.get(npc.id) ?? 2;
+      const isLocked = isOpen && this._npcIsLocked(npc.id);
 
       drawables.push({
         sortY: npc.y,
@@ -914,13 +843,8 @@ export class PyQuestRenderer {
             ctx.ellipse(npc.x, npc.y + 1, 10, 4, 0, 0, Math.PI * 2);
             ctx.stroke();
           }
-          if (sheet) {
-            px(ctx, npc.x - 5, npc.y - 1, 11, 3, "rgba(28, 34, 26, 0.35)");
-            drawSheetFrame(ctx, sheet, 4, 1, isNear ? 0 : col, 0, npc.x - 12, npc.y - 24, 24, 26, false);
-          } else {
-            drawCodeNpc(ctx, npc, t);
-          }
-          drawQuestMarker(ctx, npc.x, npc.y, isOpen, isNear, t);
+          drawCodeNpc(ctx, npc, t);
+          drawQuestMarker(ctx, npc.x, npc.y, isOpen, isNear, t, isLocked);
         },
       });
     }
@@ -930,36 +854,15 @@ export class PyQuestRenderer {
       draw: () => {
         const cx = Math.round(this.state.cobeX + this.state.shakeOffset);
         const cy = Math.round(this.state.cobeY);
-        const customCobe = this.customSprites.cobe_sheet;
-        const customExpr = this.customSprites.cobe_expressions_sheet;
-        const useCobeAsset =
-          Boolean(customCobe) || this.characterStyle === "cobe_asset" || this.characterStyle === "all_assets";
-        const sheet = customCobe || (useCobeAsset ? this.images.get(this.state.cobeSheet) : null);
-        const exprSheet = customExpr || (useCobeAsset ? this.images.get("cobe_expressions_sheet") : null);
-
-        if (sheet) {
-          px(ctx, cx - 5, cy - 1, 11, 3, "rgba(28, 34, 26, 0.35)");
-          const flipX = this.state.facing === "left";
-          if (this.state.walkFrame === 0 && this.state.expr > 0 && exprSheet) {
-            drawSheetFrame(ctx, exprSheet, 4, 2, this.state.expr - 1, 0, cx - 13, cy - 25, 26, 28, flipX);
-          } else {
-            drawSheetFrame(ctx, sheet, 4, 4, this.state.cobeCol, this.state.cobeRow, cx - 13, cy - 25, 26, 28, flipX);
-          }
-          if (ws.carrying_item) {
-            const ox = this.state.facing === "left" ? cx - 18 : cx + 9;
-            drawPixelItem(ctx, ws.carrying_item, ox, cy - 13);
-          }
-        } else {
-          drawCodeCobe(ctx, cx, cy, {
-            facing: this.state.facing,
-            dir: this.state.dir,
-            walkFrame: this.state.walkFrame,
-            expr: this.state.expr,
-            carryingItem: ws.carrying_item,
-            shakeOffset: 0,
-            t,
-          });
-        }
+        drawCodeCobe(ctx, cx, cy, {
+          facing: this.state.facing,
+          dir: this.state.dir,
+          walkFrame: this.state.walkFrame,
+          expr: this.state.expr,
+          carryingItem: ws.carrying_item,
+          shakeOffset: 0,
+          t,
+        });
       },
     });
 

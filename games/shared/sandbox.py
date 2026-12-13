@@ -78,6 +78,8 @@ SAFE_BUILTINS: dict[str, Any] = {
     "sorted": sorted,
     "type": type,
     "zip": zip,
+    "any": any,
+    "all": all,
     "True": True,
     "False": False,
     "None": None,
@@ -292,6 +294,16 @@ def _make_safe_importer(allowed_imports: set[str]) -> Callable[..., Any]:
             return math
         if root_name == "random":
             return random
+        if root_name == "itertools":
+            return importlib.import_module("itertools")
+        if root_name == "numpy":
+            return importlib.import_module("numpy")
+        if root_name == "cv2":
+            return importlib.import_module("games.pyquest.src.cv2_sim")
+        if root_name == "mediapipe":
+            return importlib.import_module("games.pyquest.src.mediapipe_sim")
+        if root_name == "ai_vision":
+            return importlib.import_module("games.pyquest.src.ai_vision")
         if root_name == "pyquest_ui":
             return importlib.import_module("games.pyquest.src.pyquest_ui")
         raise ImportError(f"Module '{name}' is not available.")
