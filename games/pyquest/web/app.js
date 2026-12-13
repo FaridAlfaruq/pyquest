@@ -1,10 +1,10 @@
 /* Main UI controller: 16:9 Natural Village, High-DPI HUD, 2-Column Coding + Live Task Stage Popup, Pyodide sync. */
 
-import { PyQuestRenderer } from "./renderer.js?v=11";
-import { TaskStageVisualizer } from "./task_stage.js?v=11";
-import { NPC_META, VIEW_H, VIEW_W } from "./world_map.js?v=11";
-import { drawSprite } from "./sprites.js?v=11";
-import { sfx } from "./sfx.js?v=11";
+import { PyQuestRenderer } from "./renderer.js?v=12";
+import { TaskStageVisualizer } from "./task_stage.js?v=12";
+import { NPC_META, VIEW_H, VIEW_W } from "./world_map.js?v=12";
+import { drawSprite } from "./sprites.js?v=12";
+import { sfx } from "./sfx.js?v=12";
 
 const STORAGE_KEYS = {
   "1:normal": "pyquest_level1_progress_v1",
@@ -192,7 +192,7 @@ function syncStageOverlay(snapshot) {
 }
 
 const renderer = new PyQuestRenderer(els.canvas, syncStageOverlay);
-const worker = new Worker("./pyodide_worker.js?v=11");
+const worker = new Worker("./pyodide_worker.js?v=12");
 
 function setCodingDrawerOpen(open) {
   els.questModal.classList.toggle("hidden", !open);

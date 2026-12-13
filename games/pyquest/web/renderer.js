@@ -10,7 +10,7 @@ import {
   getZoneScene,
   isPointBlockedInZone,
   isPointOnPathInZone,
-} from "./world_map.js?v=11";
+} from "./world_map.js?v=12";
 import {
   PAL,
   buildZoneTerrain,
@@ -24,9 +24,9 @@ import {
   getZoneYEntities,
   hash2,
   px,
-} from "./pixel_art.js?v=11";
-import { sfx } from "./sfx.js?v=11";
-import { drawSprite } from "./sprites.js?v=11";
+} from "./pixel_art.js?v=12";
+import { sfx } from "./sfx.js?v=12";
+import { drawSprite } from "./sprites.js?v=12";
 
 function processUploadedSheet(img) {
   const off = document.createElement("canvas");
@@ -168,7 +168,7 @@ export class PyQuestRenderer {
 
   async loadManifest() {
     try {
-      const resp = await fetch("./assets/processed/manifest.json?v=11", {
+      const resp = await fetch("./assets/processed/manifest.json?v=12", {
         cache: "no-store",
       });
       if (!resp.ok) return;

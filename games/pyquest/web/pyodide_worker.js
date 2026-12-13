@@ -3,7 +3,7 @@
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js");
 
 let pyodide = null;
-const ASSET_VERSION = "11";
+const ASSET_VERSION = "12";
 
 const PY_FILES = [
   "games/shared/__init__.py",

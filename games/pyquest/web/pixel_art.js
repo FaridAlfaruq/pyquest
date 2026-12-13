@@ -1,7 +1,7 @@
 /* Hand-crafted 480x270 Cozy Pixel Village: 16x24 cel-shaded sprites, tiled meadow grass, dithered paths, detailed architecture, and 3-pass depth split. */
 
-import { VIEW_H, VIEW_W, getZoneScene } from "./world_map.js?v=11";
-import { drawSprite } from "./sprites.js?v=11";
+import { VIEW_H, VIEW_W, getZoneScene } from "./world_map.js?v=12";
+import { drawSprite } from "./sprites.js?v=12";
 
 export const PAL = {
   ink: "#2e222f",
@@ -814,18 +814,86 @@ export function getZoneYEntities(zone, t, nightAmt, ws, gateOpenAnim = 0) {
       },
     });
 
-    // Co-op Vending & Menu Stall (cleanly above Raccoon Clerk)
+    // Co-op Vending & Menu Kiosk (walled timber booth, 2 detailed machines, chalkboard menu)
     items.push({
       sortY: 118,
       draw: (c) => {
-        box(c, 358, 72, 24, 44, "#dc2626", PAL.ink);
-        px(c, 361, 76, 18, 16, "#bae6fd");
-        px(c, 362, 96, 16, 4, "#1e293b");
-        box(c, 386, 72, 24, 44, "#2563eb", PAL.ink);
-        px(c, 389, 76, 18, 16, "#dbeafe");
-        px(c, 390, 96, 16, 4, "#1e293b");
-        box(c, 412, 82, 16, 30, PAL.woodMid, PAL.woodInk);
-        px(c, 414, 84, 12, 14, "#1e293b");
+        const kx = 352;
+        const ky = 69;
+        // Ground shadow & stone plinth base
+        px(c, kx + 1, 117, 78, 4, "rgba(20, 30, 22, 0.3)");
+        box(c, kx, ky, 80, 48, PAL.wallCream, PAL.ink);
+        px(c, kx + 2, ky + 1, 76, 5, PAL.wallShadow);
+        px(c, kx + 2, ky + 33, 76, 11, "#dfcfb4");
+        px(c, kx + 2, ky + 33, 76, 1, PAL.woodMid);
+        box(c, kx, 113, 80, 5, PAL.stoneDark, PAL.ink);
+
+        // Timber corner posts framing the kiosk alcove
+        box(c, kx, ky, 4, 45, PAL.woodMid, PAL.woodInk);
+        box(c, kx + 76, ky, 4, 45, PAL.woodMid, PAL.woodInk);
+
+        // Two detailed snack & cold-drink vending machines
+        const machines = [
+          {
+            x: 358,
+            y: 76,
+            body: "#dc2626",
+            shade: "#991b1b",
+            hi: "#f87171",
+            rows: [
+              ["#fb7185", "#fde047", "#38bdf8"],
+              ["#4ade80", "#f97316", "#e879f9"],
+            ],
+          },
+          {
+            x: 384,
+            y: 76,
+            body: "#2563eb",
+            shade: "#1e40af",
+            hi: "#60a5fa",
+            rows: [
+              ["#bae6fd", "#38bdf8", "#fde047"],
+              ["#93c5fd", "#fca5a5", "#a7f3d0"],
+            ],
+          },
+        ];
+        for (const vm of machines) {
+          box(c, vm.x, vm.y, 23, 39, vm.body, PAL.ink);
+          px(c, vm.x + 1, vm.y + 1, 18, 2, vm.hi);
+          px(c, vm.x + 19, vm.y + 2, 3, 35, vm.shade);
+          // Illuminated glass showcase
+          box(c, vm.x + 2, vm.y + 4, 15, 19, "#bae6fd", PAL.ink);
+          px(c, vm.x + 3, vm.y + 5, 13, 2, "#7dd3fc");
+          vm.rows.forEach((rowColors, rIdx) => {
+            const ry = vm.y + 7 + rIdx * 7;
+            px(c, vm.x + 3, ry + 5, 13, 1, "#475569");
+            rowColors.forEach((col, cIdx) => {
+              const cx = vm.x + 4 + cIdx * 4;
+              px(c, cx, ry, 3, 5, col);
+              px(c, cx, ry, 3, 1, "#ffffff");
+            });
+          });
+          // Status LED, keypad, coin slot, and bottom dispenser chute
+          px(c, vm.x + 19, vm.y + 7, 2, 2, "#4ade80");
+          px(c, vm.x + 18, vm.y + 11, 3, 8, "#1e293b");
+          px(c, vm.x + 19, vm.y + 12, 1, 3, "#e2e8f0");
+          box(c, vm.x + 3, vm.y + 27, 14, 7, "#0f172a", PAL.ink);
+          px(c, vm.x + 4, vm.y + 28, 12, 2, "#64748b");
+        }
+
+        // Wood-framed chalkboard menu stand
+        px(c, 412, 107, 2, 7, PAL.woodDark);
+        px(c, 423, 107, 2, 7, PAL.woodDark);
+        box(c, 410, 80, 17, 28, PAL.woodMid, PAL.woodInk);
+        px(c, 412, 82, 13, 24, "#1e293b");
+        px(c, 414, 84, 9, 2, "#fbbf24");
+        const menuDots = ["#f87171", "#60a5fa", "#4ade80"];
+        menuDots.forEach((dotCol, idx) => {
+          const my = 89 + idx * 5;
+          px(c, 414, my, 2, 2, dotCol);
+          px(c, 417, my, 6 - (idx % 2), 2, "#fef3c7");
+        });
+        px(c, 412, 105, 13, 2, PAL.woodLight);
       },
     });
 
@@ -1092,9 +1160,24 @@ export function drawZoneOverhead(zone, c, t, nightAmt, ws) {
       box(c, ax, by + 48, 8, 9, (ax / 8) % 2 === 0 ? PAL.awningCoral : "#fef3c7", PAL.woodInk);
     }
 
-    // Co-op Stall Canopy
-    for (let ax = 354; ax < 430; ax += 8) {
-      box(c, ax, 64, 8, 8, (ax / 8) % 2 === 0 ? "#2563eb" : "#f8fafc", PAL.ink);
+    // Co-op Kiosk Pitched Shingle Roof + Shop Signboard + Blue/Cream Striped Awning
+    const kx = 348;
+    const ky = 40;
+    for (let row = 0; row < 22; row += 1) {
+      const inset = Math.max(0, Math.round((22 - row) * 0.45));
+      drawShingledRoofCourse(c, kx + inset, ky + row, 88 - inset * 2, row, "#2563eb", "#60a5fa", "#1e3a8a");
+    }
+    box(c, kx + 1, ky + 21, 86, 4, PAL.woodDark, PAL.woodInk);
+    box(c, kx + 30, ky + 9, 28, 11, PAL.woodMid, PAL.woodInk);
+    px(c, kx + 32, ky + 11, 24, 7, "#fef3c7");
+    px(c, kx + 34, ky + 13, 3, 3, "#f59e0b");
+    px(c, kx + 39, ky + 13, 15, 1, PAL.woodInk);
+    px(c, kx + 39, ky + 15, 11, 1, PAL.woodDark);
+
+    for (let i = 0; i < 10; i += 1) {
+      const ax = 352 + i * 8;
+      box(c, ax, 65, 8, 8, i % 2 === 0 ? "#2563eb" : "#fef3c7", PAL.ink);
+      px(c, ax + 1, 71, 6, 1, i % 2 === 0 ? "#1d4ed8" : "#fde68a");
     }
   } else if (zone === 3) {
     // 1. Covered Smart Locker Pavilion Slanted Timber & Slate Shelter Roof (y: 44..68)

@@ -1,7 +1,7 @@
 /* Dedicated Right-Side Live Task Visualization Stage with 16 Specialized Choreographies (All 100 Normal/Hard Quests). */
 
-import { NPC_META } from "./world_map.js?v=11";
-import { PAL, box, circle, drawCodeCobe, drawCodeNpc, drawPixelItem, px } from "./pixel_art.js?v=11";
+import { NPC_META } from "./world_map.js?v=12";
+import { PAL, box, circle, drawCodeCobe, drawCodeNpc, drawPixelItem, px } from "./pixel_art.js?v=12";
 
 const STAGE_W = 280;
 const STAGE_H = 168;
